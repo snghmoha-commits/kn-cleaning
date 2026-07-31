@@ -5,6 +5,7 @@
 function Booking() {
   const F = window.KN.form;
   const C = window.KN.contact;
+  const U = window.KN.ui.booking;
   const empty = {
     name: "", phone: "", email: "", city: "",
     vehicle: "", service: "", condition: "", date: "", time: "", message: "",
@@ -36,28 +37,28 @@ function Booking() {
 
   const validate = () => {
     const er = {};
-    if (!form.name.trim()) er.name = "Votre nom est requis";
-    if (!form.phone.trim()) er.phone = "Un numéro de contact est requis";
+    if (!form.name.trim()) er.name = U.errName;
+    if (!form.phone.trim()) er.phone = U.errPhone;
     setErrors(er);
     return Object.keys(er).length === 0;
   };
 
   const buildMessage = () => {
     const L = [];
-    L.push("Nouvelle demande — KN Cleaning");
+    L.push(U.msgIntro);
     L.push("");
-    L.push("Nom : " + form.name);
-    L.push("Téléphone : " + form.phone);
-    if (form.email) L.push("E-mail : " + form.email);
-    if (form.city) L.push("Ville / zone : " + form.city);
-    if (form.vehicle) L.push("Type de véhicule : " + form.vehicle + (vehicleSupp ? " (" + vehicleSupp + ")" : ""));
-    if (form.service) L.push("Service souhaité : " + form.service);
-    if (form.condition) L.push("État du véhicule : " + form.condition);
-    if (extras.length) L.push("Options : " + extras.join(", "));
-    if (form.date) L.push("Date souhaitée : " + form.date);
-    if (form.time) L.push("Heure souhaitée : " + form.time);
-    if (prefillMsg) L.push("Note : " + prefillMsg);
-    if (form.message) L.push("Message : " + form.message);
+    L.push(U.lName + " : " + form.name);
+    L.push(U.lPhone + " : " + form.phone);
+    if (form.email) L.push(U.lEmail + " : " + form.email);
+    if (form.city) L.push(U.lCity + " : " + form.city);
+    if (form.vehicle) L.push(U.lVehicle + " : " + form.vehicle + (vehicleSupp ? " (" + vehicleSupp + ")" : ""));
+    if (form.service) L.push(U.lService + " : " + form.service);
+    if (form.condition) L.push(U.lCondition + " : " + form.condition);
+    if (extras.length) L.push(U.lExtras + " : " + extras.join(", "));
+    if (form.date) L.push(U.lDate + " : " + form.date);
+    if (form.time) L.push(U.lTime + " : " + form.time);
+    if (prefillMsg) L.push(U.lNote + " : " + prefillMsg);
+    if (form.message) L.push(U.lMessage + " : " + form.message);
     return L.join("\n");
   };
 
@@ -67,23 +68,19 @@ function Booking() {
   };
   const submitEmail = () => {
     if (!validate()) { window.scrollToId("reservation"); return; }
-    window.location.href = window.mailtoLink("Demande de nettoyage — " + form.name, buildMessage());
+    window.location.href = window.mailtoLink(U.mailSubject + " " + form.name, buildMessage());
   };
 
-  const points = [
-    { ico: "message-circle", t: "Réponse rapide", s: "Nous revenons vers vous dans les meilleurs délais." },
-    { ico: "file-text", t: "Devis clair", s: "Un tarif précis confirmé avant toute intervention." },
-    { ico: "shield-check", t: "Sans engagement", s: "Demande gratuite et sans obligation." },
-  ];
+  const points = U.points.map((p, i) => ({ ico: ["message-circle", "file-text", "shield-check"][i], t: p.t, s: p.s }));
 
   return (
     <section className="section section--mist" id="reservation">
       <div className="container">
         <div className="book-grid">
           <div className="book-aside reveal">
-            <span className="eyebrow"><Icon name="calendar-check" /> Réservation</span>
-            <h2 className="section-title" style={{ marginTop: "var(--space-3)" }}>Réservez votre nettoyage</h2>
-            <p className="lead">Remplissez le formulaire et envoyez votre demande directement via WhatsApp ou par e-mail. C'est rapide, sur rendez-vous et sans engagement.</p>
+            <span className="eyebrow"><Icon name="calendar-check" /> {U.eyebrow}</span>
+            <h2 className="section-title" style={{ marginTop: "var(--space-3)" }}>{U.title}</h2>
+            <p className="lead">{U.lead}</p>
             <ul className="book-points">
               {points.map((p, i) => (
                 <li key={i}>
@@ -96,8 +93,8 @@ function Booking() {
               ))}
             </ul>
             <a className="btn btn-wa" style={{ marginTop: "var(--space-8)" }}
-               href={window.waLink("Bonjour KN Cleaning, je souhaite réserver un nettoyage.")} target="_blank" rel="noopener">
-              <WhatsAppGlyph style={{ width: 18, height: 18 }} /> Réserver via WhatsApp
+               href={window.waLink(window.KN.ui.wa.header)} target="_blank" rel="noopener">
+              <WhatsAppGlyph style={{ width: 18, height: 18 }} /> {U.waSide}
             </a>
           </div>
 
@@ -108,47 +105,47 @@ function Booking() {
 
             <div className="form-grid">
               <div className="field">
-                <label>Nom complet <span className="req">*</span></label>
-                <input className={errors.name ? "invalid" : ""} value={form.name} onChange={set("name")} placeholder="Votre nom" />
+                <label>{U.fName} <span className="req">*</span></label>
+                <input className={errors.name ? "invalid" : ""} value={form.name} onChange={set("name")} placeholder={U.namePlaceholder} />
                 {errors.name ? <span className="err">{errors.name}</span> : null}
               </div>
               <div className="field">
-                <label>Numéro de téléphone <span className="req">*</span></label>
+                <label>{U.fPhone} <span className="req">*</span></label>
                 <input className={errors.phone ? "invalid" : ""} value={form.phone} onChange={set("phone")} placeholder="+32 ..." inputMode="tel" />
                 {errors.phone ? <span className="err">{errors.phone}</span> : null}
               </div>
               <div className="field">
-                <label>Adresse e-mail</label>
+                <label>{U.fEmail}</label>
                 <input type="email" value={form.email} onChange={set("email")} placeholder="vous@email.com" />
               </div>
               <div className="field">
-                <label>Ville / zone</label>
-                <input value={form.city} onChange={set("city")} placeholder="Ex. Bruxelles" />
+                <label>{U.fCity}</label>
+                <input value={form.city} onChange={set("city")} placeholder={U.cityPlaceholder} />
               </div>
               <div className="field">
-                <label>Type de véhicule</label>
+                <label>{U.fVehicle}</label>
                 <select value={form.vehicle} onChange={set("vehicle")}>
-                  <option value="">Sélectionner…</option>
+                  <option value="">{U.select}</option>
                   {F.vehicleTypes.map((v) => <option key={v} value={v}>{v}</option>)}
                 </select>
-                {vehicleSupp ? <span className="field-supp"><Icon name="info" /> Supplément catégorie : {vehicleSupp}</span> : null}
+                {vehicleSupp ? <span className="field-supp"><Icon name="info" /> {vehicleSupp}</span> : null}
               </div>
               <div className="field">
-                <label>Service souhaité</label>
+                <label>{U.fService}</label>
                 <select value={form.service} onChange={set("service")}>
-                  <option value="">Sélectionner…</option>
+                  <option value="">{U.select}</option>
                   {F.serviceTypes.map((v) => <option key={v} value={v}>{v}</option>)}
                 </select>
               </div>
               <div className="field full">
-                <label>État du véhicule</label>
+                <label>{U.fCondition}</label>
                 <select value={form.condition} onChange={set("condition")}>
-                  <option value="">Sélectionner…</option>
+                  <option value="">{U.select}</option>
                   {F.conditions.map((v) => <option key={v} value={v}>{v}</option>)}
                 </select>
               </div>
               <div className="field full">
-                <label>Options supplémentaires</label>
+                <label>{U.fExtras}</label>
                 <div className="chip-group">
                   {F.extras.map((x) => (
                     <span className="chip-check" key={x}>
@@ -159,29 +156,29 @@ function Booking() {
                 </div>
               </div>
               <div className="field">
-                <label>Date souhaitée</label>
+                <label>{U.fDate}</label>
                 <input type="date" value={form.date} onChange={set("date")} />
               </div>
               <div className="field">
-                <label>Heure souhaitée</label>
+                <label>{U.fTime}</label>
                 <input type="time" value={form.time} onChange={set("time")} />
               </div>
               <div className="field full">
-                <label>Message supplémentaire</label>
-                <textarea value={form.message} onChange={set("message")} placeholder="Précisez votre demande, le modèle du véhicule, l'adresse…"></textarea>
+                <label>{U.fMessage}</label>
+                <textarea value={form.message} onChange={set("message")} placeholder={U.messagePlaceholder}></textarea>
               </div>
             </div>
 
             <div className="form-actions">
               <button className="btn btn-primary" onClick={submitEmail}>
-                <Icon name="send" /> Envoyer ma demande
+                <Icon name="send" /> {U.submitEmail}
               </button>
               <button className="btn btn-wa" onClick={submitWhatsApp}>
-                <WhatsAppGlyph style={{ width: 18, height: 18 }} /> Réserver via WhatsApp
+                <WhatsAppGlyph style={{ width: 18, height: 18 }} /> {U.submitWa}
               </button>
             </div>
             <p className="form-hint">
-              Votre demande est préparée dans votre messagerie ou dans WhatsApp — vous gardez la main avant l'envoi final. Réponse rapide et sans engagement.
+              {U.hint}
             </p>
           </div>
         </div>

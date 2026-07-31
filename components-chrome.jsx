@@ -28,21 +28,40 @@ function WhatsAppGlyph({ style }) {
   );
 }
 
-const NAV = [
-  { label: "Accueil", id: "accueil" },
-  { label: "Services", id: "services" },
-  { label: "Polissage", id: "polissage" },
-  { label: "Packs", id: "packs" },
-  { label: "Réalisations", id: "avant-apres" },
-  { label: "Entreprises", id: "entreprises" },
-  { label: "Avis", id: "avis" },
-  { label: "Contact", id: "reservation" },
-];
+/* Liste de navigation (libellés traduits via window.KN.ui.nav) */
+function navItems() {
+  const N = window.KN.ui.nav;
+  return [
+    { label: N.home, id: "accueil" },
+    { label: N.services, id: "services" },
+    { label: N.polissage, id: "polissage" },
+    { label: N.packs, id: "packs" },
+    { label: N.realisations, id: "avant-apres" },
+    { label: N.entreprises, id: "entreprises" },
+    { label: N.avis, id: "avis" },
+    { label: N.contact, id: "reservation" },
+  ];
+}
+
+/* Sélecteur de langue FR | NL */
+function LangToggle({ className }) {
+  const cur = window.__lang || "fr";
+  const pick = (l) => (e) => { e.preventDefault(); if (l !== (window.__lang || "fr")) window.setLang(l); };
+  return (
+    <div className={"lang-toggle" + (className ? " " + className : "")} role="group" aria-label="Langue / Taal">
+      <button className={"lang-opt" + (cur === "fr" ? " active" : "")} onClick={pick("fr")} aria-pressed={cur === "fr"}>FR</button>
+      <span className="lang-sep">|</span>
+      <button className={"lang-opt" + (cur === "nl" ? " active" : "")} onClick={pick("nl")} aria-pressed={cur === "nl"}>NL</button>
+    </div>
+  );
+}
 
 function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const C = window.KN.contact;
+  const U = window.KN.ui;
+  const NAV = navItems();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -65,7 +84,7 @@ function Header() {
           <img src="assets/logo-kn.png" alt="KN Cleaning" />
           <span className="bl-text">
             <span className="bl-name">KN Cleaning</span>
-            <span className="bl-sub">Detailing automobile</span>
+            <span className="bl-sub">{U.header.brandSub}</span>
           </span>
         </a>
 
@@ -76,11 +95,12 @@ function Header() {
         </nav>
 
         <div className="header-actions">
-          <a className="icon-btn" href={window.waLink("Bonjour KN Cleaning, je souhaite réserver un nettoyage.")} target="_blank" rel="noopener" aria-label="WhatsApp">
+          <LangToggle className="lang-desktop" />
+          <a className="icon-btn" href={window.waLink(U.wa.header)} target="_blank" rel="noopener" aria-label="WhatsApp">
             <WhatsAppGlyph />
           </a>
-          <a className="btn btn-primary" href="#reservation" onClick={go("reservation")}>Réserver maintenant</a>
-          <button className="burger" onClick={() => setOpen(true)} aria-label="Ouvrir le menu"><Icon name="menu" /></button>
+          <a className="btn btn-primary" href="#reservation" onClick={go("reservation")}>{U.header.book}</a>
+          <button className="burger" onClick={() => setOpen(true)} aria-label="Menu"><Icon name="menu" /></button>
         </div>
       </div>
 
@@ -89,17 +109,18 @@ function Header() {
       <aside className={"drawer" + (open ? " open" : "")} aria-hidden={!open}>
         <div className="drawer-top">
           <img src="assets/logo-kn.png" alt="KN Cleaning" />
-          <button className="icon-btn" onClick={() => setOpen(false)} aria-label="Fermer"><Icon name="x" /></button>
+          <button className="icon-btn" onClick={() => setOpen(false)} aria-label="Fermer / Sluiten"><Icon name="x" /></button>
         </div>
+        <LangToggle className="lang-drawer" />
         <nav>
           {NAV.map((n) => (
             <a key={n.id} href={"#" + n.id} onClick={go(n.id)}>{n.label}</a>
           ))}
         </nav>
         <div className="drawer-cta">
-          <a className="btn btn-primary btn-block" href="#reservation" onClick={go("reservation")}>Réserver maintenant</a>
-          <a className="btn btn-wa btn-block" href={window.waLink("Bonjour KN Cleaning, je souhaite réserver un nettoyage.")} target="_blank" rel="noopener">
-            <WhatsAppGlyph style={{ width: 18, height: 18 }} /> Réserver via WhatsApp
+          <a className="btn btn-primary btn-block" href="#reservation" onClick={go("reservation")}>{U.header.book}</a>
+          <a className="btn btn-wa btn-block" href={window.waLink(U.wa.header)} target="_blank" rel="noopener">
+            <WhatsAppGlyph style={{ width: 18, height: 18 }} /> {U.booking.waSide}
           </a>
         </div>
       </aside>
@@ -108,10 +129,11 @@ function Header() {
 }
 
 function WhatsAppFloat() {
+  const U = window.KN.ui;
   return (
-    <a className="wa-float" href={window.waLink("Bonjour KN Cleaning, je souhaite réserver un nettoyage / demander un devis.")} target="_blank" rel="noopener" aria-label="Réserver via WhatsApp">
+    <a className="wa-float" href={window.waLink(U.wa.float)} target="_blank" rel="noopener" aria-label={U.wa.floatLabel}>
       <WhatsAppGlyph />
-      <span className="wa-label">Réserver via WhatsApp</span>
+      <span className="wa-label">{U.wa.floatLabel}</span>
     </a>
   );
 }
@@ -127,6 +149,8 @@ function Toast() {
 
 function Footer() {
   const C = window.KN.contact;
+  const U = window.KN.ui;
+  const F = U.footer;
   const go = (id) => (e) => { e.preventDefault(); window.scrollToId(id); };
   return (
     <footer className="footer">
@@ -134,38 +158,38 @@ function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <img src="assets/logo-kn.png" alt="KN Cleaning" />
-            <p>Detailing automobile premium. Nettoyage intérieur, extérieur et finition showroom pour particuliers et professionnels — partout en Belgique.</p>
+            <p>{F.desc}</p>
             <div className="footer-social">
               {/* 👉 Réseaux sociaux : modifiez les liens dans data.js */}
               <a href={C.instagram} target="_blank" rel="noopener" aria-label="Instagram"><InstagramGlyph /></a>
-              <a href={window.waLink("Bonjour KN Cleaning,")} target="_blank" rel="noopener" aria-label="WhatsApp"><WhatsAppGlyph /></a>
+              <a href={window.waLink(U.wa.header)} target="_blank" rel="noopener" aria-label="WhatsApp"><WhatsAppGlyph /></a>
               <a href={"mailto:" + C.email} aria-label="E-mail"><Icon name="mail" /></a>
             </div>
           </div>
 
           <div className="footer-col">
-            <h5>Liens rapides</h5>
+            <h5>{F.quickLinks}</h5>
             <ul>
-              <li><a href="#services" onClick={go("services")}>Services</a></li>
-              <li><a href="#packs" onClick={go("packs")}>Packs</a></li>
-              <li><a href="#avant-apres" onClick={go("avant-apres")}>Réalisations</a></li>
-              <li><a href="#avis" onClick={go("avis")}>Avis clients</a></li>
-              <li><a href="#faq" onClick={go("faq")}>FAQ</a></li>
+              <li><a href="#services" onClick={go("services")}>{F.lQuick[0]}</a></li>
+              <li><a href="#packs" onClick={go("packs")}>{F.lQuick[1]}</a></li>
+              <li><a href="#avant-apres" onClick={go("avant-apres")}>{F.lQuick[2]}</a></li>
+              <li><a href="#avis" onClick={go("avis")}>{F.lQuick[3]}</a></li>
+              <li><a href="#faq" onClick={go("faq")}>{F.lQuick[4]}</a></li>
             </ul>
           </div>
 
           <div className="footer-col">
-            <h5>Services</h5>
+            <h5>{F.servicesCol}</h5>
             <ul>
-              <li><a href="#services" onClick={go("services")}>Nettoyage extérieur</a></li>
-              <li><a href="#services" onClick={go("services")}>Nettoyage intérieur</a></li>
-              <li><a href="#services" onClick={go("services")}>Detailing complet</a></li>
-              <li><a href="#entreprises" onClick={go("entreprises")}>Flottes & entreprises</a></li>
+              <li><a href="#services" onClick={go("services")}>{F.lProc[0]}</a></li>
+              <li><a href="#services" onClick={go("services")}>{F.lProc[1]}</a></li>
+              <li><a href="#services" onClick={go("services")}>{F.lProc[2]}</a></li>
+              <li><a href="#entreprises" onClick={go("entreprises")}>{F.lProc[3]}</a></li>
             </ul>
           </div>
 
           <div className="footer-col">
-            <h5>Contact</h5>
+            <h5>{F.contactCol}</h5>
             <ul className="footer-contact">
               <li><Icon name="phone" /><a href={"tel:" + C.phoneTel}>{C.phoneDisplay}</a></li>
               <li><Icon name="mail" /><a href={"mailto:" + C.email}>{C.email}</a></li>
@@ -176,10 +200,10 @@ function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p>© 2026 KN Cleaning. Tous droits réservés.</p>
+          <p>© 2026 KN Cleaning. {F.rights}</p>
           <div className="footer-legal">
-            <a href="#">Mentions légales</a>
-            <a href="#">Politique de confidentialité</a>
+            <a href="#">{F.legal}</a>
+            <a href="#">{F.privacy}</a>
           </div>
         </div>
       </div>
@@ -187,4 +211,4 @@ function Footer() {
   );
 }
 
-Object.assign(window, { Icon, WhatsAppGlyph, InstagramGlyph, Header, WhatsAppFloat, Toast, Footer, NAV });
+Object.assign(window, { Icon, WhatsAppGlyph, InstagramGlyph, LangToggle, Header, WhatsAppFloat, Toast, Footer, navItems });

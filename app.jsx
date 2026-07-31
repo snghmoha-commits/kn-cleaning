@@ -3,6 +3,10 @@
    ============================================================================ */
 
 function App() {
+  // Langue courante (FR par défaut). setLang() dans i18n.js déclenche ce re-rendu.
+  const [lang, setLang] = useState(window.getLang());
+  useEffect(() => { window.__setAppLang = setLang; return () => { window.__setAppLang = null; }; }, []);
+
   // Apparition au défilement + initialisation des icônes
   useEffect(() => {
     window.refreshIcons();
@@ -26,10 +30,10 @@ function App() {
     // Réinitialiser les icônes après le rendu complet
     const t = setTimeout(window.refreshIcons, 60);
     return () => { io.disconnect(); clearTimeout(t); };
-  }, []);
+  }, [lang]);
 
   return (
-    <React.Fragment>
+    <React.Fragment key={lang}>
       <Header />
       <main>
         <Hero />

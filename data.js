@@ -7,7 +7,7 @@
    Les prix sont laissés en "XX€" — remplacez-les par vos vrais tarifs.
    ============================================================================ */
 
-window.KN = {
+window.KN_FR = {
 
   /* ---------------------------------------------------------------- CONTACT */
   contact: {
@@ -343,5 +343,82 @@ window.KN = {
     serviceTypes: ["Nettoyage extérieur", "Nettoyage intérieur", "Polissage carrosserie", "Pack Intérieur", "Pack Complet", "Pack Premium Detail", "Service entreprise", "Autre demande"],
     conditions: ["Normal", "Sale", "Très sale", "Poils d'animaux", "Odeurs", "Sable / boue / chantier"],
     extras: ["Shampoing sièges", "Shampoing tapis", "Nettoyage cuir"],
+  },
+
+  /* ============================================================================
+     TEXTES D'INTERFACE (boutons, titres de sections, formulaire, footer…)
+     Ces libellés sont traduits en néerlandais dans data-nl.js.
+     ============================================================================ */
+  ui: {
+    langLabel: "FR",
+    nav: {
+      home: "Accueil", services: "Services", polissage: "Polissage", packs: "Packs",
+      realisations: "Réalisations", entreprises: "Entreprises", avis: "Avis", contact: "Contact",
+    },
+    header: { book: "Réserver maintenant", brandSub: "Detailing automobile" },
+    heroBtns: { book: "Réserver un nettoyage", services: "Voir nos services" },
+    trust: [
+      { t: "Lavage à la main", s: "Soin minutieux, sans rayures" },
+      { t: "Produits premium", s: "Adaptés à chaque surface" },
+      { t: "Service à domicile", s: "Déplacement partout en Belgique" },
+      { t: "Réservation rapide", s: "Site ou WhatsApp en 2 min" },
+    ],
+    services: { eyebrow: "Nos prestations", title: "Nos services de detailing", lead: "Un soin complet du véhicule, de la carrosserie à l'habitacle. Chaque prestation est réalisée avec méthode, des produits adaptés et une finition premium." },
+    options: {
+      eyebrow: "Sur mesure", title: "Options supplémentaires",
+      lead: "Ces options sont proposées en complément des packs de nettoyage afin d'adapter la prestation à l'état réel du véhicule.",
+      note: "Les prix définitifs sont confirmés lors du devis, selon l'état réel du véhicule.",
+      add: "Ajouter à ma demande", added: "Ajouté", toast: "ajouté à votre demande",
+    },
+    packs: {
+      eyebrow: "Formules", title: "Nos packs",
+      lead: "Des formules claires pour chaque besoin. Choisissez votre pack et réservez en quelques secondes — un devis précis vous est confirmé avant l'intervention.",
+      flagFeatured: "Le plus complet", flagGold: "Édition Golden",
+    },
+    polish: { quoteLabel: "Polissage carrosserie", cta1: "Demander un devis polissage", cta2: "Réserver via WhatsApp", hint: "Faites glisser pour comparer avant / après", before: "Avant", after: "Après", noteQuote: "Demande de devis : Polissage carrosserie." },
+    business: { eyebrow: "Professionnels & flottes", statFlex: "Flexible", statFlexLabel: "Nettoyage régulier sur demande", statQuote: "Sur devis", statQuoteLabel: "Tarif adapté au volume" },
+    why: { eyebrow: "Nos engagements", title: "Pourquoi choisir KN Cleaning ?" },
+    gallery: { eyebrow: "Nos réalisations", title: "Nos réalisations", cta: "Demander à voir nos réalisations", ctaResult: "Demander un résultat comme celui-ci", noteResult: "Je souhaite un résultat comme vos réalisations." },
+    videos: { eyebrow: "En vidéo", title: "KN Cleaning en action" },
+    about: { eyebrow: "À propos", title: "Un vrai soin pour votre véhicule" },
+    reviews: { eyebrow: "Avis clients", title: "Ils nous font confiance", lead: "Des clients satisfaits, un résultat propre et professionnel à chaque passage." },
+    faq: { eyebrow: "Questions fréquentes", title: "Tout ce qu'il faut savoir" },
+    booking: {
+      eyebrow: "Réservation", title: "Réservez votre nettoyage",
+      lead: "Remplissez le formulaire : envoyez votre demande directement via WhatsApp ou par e-mail. C'est rapide, et sans engagement.",
+      points: [
+        { t: "Réponse rapide", s: "Nous revenons vers vous dans les meilleurs délais." },
+        { t: "Devis clair", s: "Un tarif précis confirmé avant toute intervention." },
+        { t: "Sans engagement", s: "Demande gratuite et sans obligation." },
+      ],
+      waSide: "Réserver via WhatsApp",
+      fName: "Nom complet", fPhone: "Numéro de téléphone", fEmail: "Adresse e-mail", fCity: "Ville / zone",
+      fVehicle: "Type de véhicule", fService: "Service souhaité", fCondition: "État du véhicule",
+      fExtras: "Options supplémentaires", fDate: "Date souhaitée", fTime: "Heure souhaitée", fMessage: "Message supplémentaire",
+      select: "Sélectionner…", cityPlaceholder: "Ex. Bruxelles", namePlaceholder: "Votre nom",
+      messagePlaceholder: "Précisez votre demande, le modèle du véhicule, l'adresse…",
+      errName: "Votre nom est requis", errPhone: "Un numéro de contact est requis",
+      submitEmail: "Envoyer ma demande", submitWa: "Réserver via WhatsApp",
+      hint: "Votre demande est préparée dans votre messagerie ou dans WhatsApp — vous gardez la main avant l'envoi final. Réponse rapide et sans engagement.",
+      msgIntro: "Nouvelle demande — KN Cleaning",
+      lName: "Nom", lPhone: "Téléphone", lEmail: "E-mail", lCity: "Ville / zone", lVehicle: "Type de véhicule",
+      lService: "Service souhaité", lCondition: "État du véhicule", lExtras: "Options", lDate: "Date souhaitée",
+      lTime: "Heure souhaitée", lNote: "Note", lMessage: "Message", mailSubject: "Demande de nettoyage —",
+    },
+    footer: {
+      desc: "Detailing automobile premium. Nettoyage intérieur, extérieur et finition showroom pour particuliers et professionnels — partout en Belgique.",
+      quickLinks: "Liens rapides", servicesCol: "Services", contactCol: "Contact",
+      lProc: ["Nettoyage extérieur", "Nettoyage intérieur", "Detailing complet", "Flottes & entreprises"],
+      lQuick: ["Services", "Packs", "Réalisations", "Avis clients", "FAQ"],
+      rights: "Tous droits réservés.", legal: "Mentions légales", privacy: "Politique de confidentialité",
+    },
+    wa: {
+      header: "Bonjour KN Cleaning, je souhaite réserver un nettoyage.",
+      float: "Bonjour KN Cleaning, je souhaite réserver un nettoyage / demander un devis.",
+      floatLabel: "Réserver via WhatsApp",
+      business: "Bonjour KN Cleaning, je représente une entreprise et je souhaite un devis pour plusieurs véhicules / une flotte.",
+      polish: "Bonjour KN Cleaning, je souhaite un devis pour un polissage carrosserie.",
+      gallery: "Bonjour KN Cleaning, j'aimerais voir vos réalisations avant / après.",
+    },
   },
 };

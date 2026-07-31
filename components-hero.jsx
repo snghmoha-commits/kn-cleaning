@@ -34,10 +34,10 @@ function Hero() {
 
           <div className="hero-cta">
             <a className="btn btn-primary" href="#reservation" onClick={go("reservation")}>
-              <Icon name="calendar-check" /> Réserver un nettoyage
+              <Icon name="calendar-check" /> {window.KN.ui.heroBtns.book}
             </a>
             <a className="btn btn-ghost on-dark" href="#services" onClick={go("services")}>
-              Voir nos services <Icon name="arrow-right" />
+              {window.KN.ui.heroBtns.services} <Icon name="arrow-right" />
             </a>
           </div>
         </div>
@@ -47,12 +47,9 @@ function Hero() {
 }
 
 function TrustStrip() {
-  const items = [
-    { ico: "hand-helping", t: "Lavage à la main", s: "Soin minutieux, sans rayures" },
-    { ico: "sparkles", t: "Produits premium", s: "Adaptés à chaque surface" },
-    { ico: "map-pin", t: window.KN.contact.zone, s: "Déplacement sur demande" },
-    { ico: "calendar-check", t: "Réservation rapide", s: "Site ou WhatsApp en 2 min" },
-  ];
+  const T = window.KN.ui.trust;
+  const icons = ["hand-helping", "sparkles", "map-pin", "calendar-check"];
+  const items = T.map((it, i) => ({ ico: icons[i], t: it.t, s: it.s }));
   return (
     <div className="trust-strip">
       <div className="container">

@@ -4,12 +4,13 @@
 
 function Business() {
   const B = window.KN.business;
+  const U = window.KN.ui;
   return (
     <section className="section section--dark" id="entreprises">
       <div className="container">
         <div className="biz-grid">
           <div className="reveal">
-            <span className="eyebrow on-dark"><Icon name="briefcase" /> Professionnels & flottes</span>
+            <span className="eyebrow on-dark"><Icon name="briefcase" /> {U.business.eyebrow}</span>
             <h2 className="section-title" style={{ marginTop: "var(--space-3)" }}>{B.title}</h2>
             <p className="lead" style={{ color: "rgba(234,241,251,0.72)", marginTop: "var(--space-4)" }}>{B.text}</p>
             <div className="biz-items">
@@ -17,17 +18,17 @@ function Business() {
                 <span className="biz-item" key={i}><Icon name="check-circle" /> {it}</span>
               ))}
             </div>
-            <a className="btn btn-primary" href={window.waLink("Bonjour KN Cleaning, je représente une entreprise et je souhaite un devis pour plusieurs véhicules / une flotte.")} target="_blank" rel="noopener">
+            <a className="btn btn-primary" href={window.waLink(U.wa.business)} target="_blank" rel="noopener">
               <Icon name="file-text" /> {B.cta}
             </a>
           </div>
 
           <div className="biz-visual reveal">
             {/* 👉 Image entreprise : assets/r-side.png */}
-            <img src="assets/r-side.png" alt="Véhicule professionnel nettoyé par KN Cleaning" />
+            <img src="assets/r-side.png" alt="KN Cleaning" />
             <div className="biz-stat">
-              <div className="bs"><div className="bs-n">Flexible</div><div className="bs-l">Nettoyage régulier sur demande</div></div>
-              <div className="bs"><div className="bs-n">Sur devis</div><div className="bs-l">Tarif adapté au volume</div></div>
+              <div className="bs"><div className="bs-n">{U.business.statFlex}</div><div className="bs-l">{U.business.statFlexLabel}</div></div>
+              <div className="bs"><div className="bs-n">{U.business.statQuote}</div><div className="bs-l">{U.business.statQuoteLabel}</div></div>
             </div>
           </div>
         </div>
@@ -38,12 +39,13 @@ function Business() {
 
 function Why() {
   const W = window.KN.why;
+  const U = window.KN.ui;
   return (
     <section className="section" id="pourquoi">
       <div className="container">
         <div className="section-head center reveal">
-          <span className="eyebrow"><Icon name="award" /> Nos engagements</span>
-          <h2 className="section-title">Pourquoi choisir KN Cleaning ?</h2>
+          <span className="eyebrow"><Icon name="award" /> {U.why.eyebrow}</span>
+          <h2 className="section-title">{U.why.title}</h2>
           <p className="lead">{W.intro}</p>
         </div>
         <div className="why-grid">
@@ -104,12 +106,13 @@ function VideoCard({ item }) {
 /* Section dédiée — KN Cleaning en action (4 vidéos) */
 function Videos() {
   const V = window.KN.videos;
+  const U = window.KN.ui;
   return (
     <section className="section section--dark" id="videos">
       <div className="container">
         <div className="section-head center reveal">
-          <span className="eyebrow on-dark"><Icon name="video" /> En vidéo</span>
-          <h2 className="section-title">KN Cleaning en action</h2>
+          <span className="eyebrow on-dark"><Icon name="video" /> {U.videos.eyebrow}</span>
+          <h2 className="section-title">{U.videos.title}</h2>
           <p className="lead" style={{ color: "rgba(234,241,251,0.74)" }}>{V.subtitle}</p>
         </div>
 
@@ -124,12 +127,13 @@ function Videos() {
 /* Galerie "Nos réalisations" — 6 cartes photos premium */
 function BeforeAfter() {
   const G = window.KN.gallery;
+  const U = window.KN.ui;
   return (
     <section className="section section--mist" id="avant-apres">
       <div className="container">
         <div className="section-head center reveal">
-          <span className="eyebrow"><Icon name="images" /> Nos réalisations</span>
-          <h2 className="section-title">Nos réalisations</h2>
+          <span className="eyebrow"><Icon name="images" /> {U.gallery.eyebrow}</span>
+          <h2 className="section-title">{U.gallery.title}</h2>
           <p className="lead">{G.subtitle}</p>
         </div>
 
@@ -147,8 +151,8 @@ function BeforeAfter() {
         </div>
 
         <div className="real-cta reveal">
-          <button className="btn btn-primary" onClick={() => window.prefillBooking({ note: "Je souhaite un résultat comme vos réalisations." })}>
-            <Icon name="sparkles" /> Demander un résultat comme celui-ci
+          <button className="btn btn-primary" onClick={() => window.prefillBooking({ note: U.gallery.noteResult })}>
+            <Icon name="sparkles" /> {U.gallery.ctaResult}
           </button>
         </div>
       </div>
@@ -170,8 +174,8 @@ function About() {
             <span className="about-logo">
               <img src="assets/logo-kn.png" alt="KN Cleaning" />
             </span>
-            <span className="eyebrow" style={{ display: "block", marginBottom: "var(--space-3)" }}><Icon name="info" /> À propos</span>
-            <h2 className="section-title">Un vrai soin pour votre véhicule</h2>
+            <span className="eyebrow" style={{ display: "block", marginBottom: "var(--space-3)" }}><Icon name="info" /> {window.KN.ui.about.eyebrow}</span>
+            <h2 className="section-title">{window.KN.ui.about.title}</h2>
             <p className="lead" style={{ marginTop: "var(--space-4)" }}>{A.text}</p>
             <blockquote className="about-statement">{A.statement}</blockquote>
           </div>
@@ -183,13 +187,14 @@ function About() {
 
 function Reviews() {
   const R = window.KN.reviews;
+  const U = window.KN.ui;
   return (
     <section className="section section--mist" id="avis">
       <div className="container">
         <div className="section-head center reveal">
-          <span className="eyebrow"><Icon name="star" /> Avis clients</span>
-          <h2 className="section-title">Ils nous font confiance</h2>
-          <p className="lead">Des clients satisfaits, un résultat propre et professionnel à chaque passage.</p>
+          <span className="eyebrow"><Icon name="star" /> {U.reviews.eyebrow}</span>
+          <h2 className="section-title">{U.reviews.title}</h2>
+          <p className="lead">{U.reviews.lead}</p>
         </div>
         <div className="reviews-grid">
           {R.map((r, i) => (
@@ -215,13 +220,14 @@ function Reviews() {
 
 function FAQ() {
   const list = window.KN.faq;
+  const U = window.KN.ui;
   const [open, setOpen] = useState(0);
   return (
     <section className="section" id="faq">
       <div className="container">
         <div className="section-head center reveal">
-          <span className="eyebrow"><Icon name="help-circle" /> Questions fréquentes</span>
-          <h2 className="section-title">Tout ce qu'il faut savoir</h2>
+          <span className="eyebrow"><Icon name="help-circle" /> {U.faq.eyebrow}</span>
+          <h2 className="section-title">{U.faq.title}</h2>
         </div>
         <div className="faq-list">
           {list.map((f, i) => {
@@ -247,6 +253,7 @@ function FAQ() {
 /* Section dédiée — Polissage carrosserie (avant/après + tarif) */
 function Polish() {
   const P = window.KN.polish;
+  const U = window.KN.ui;
   const [split, setSplit] = useState(52);
   const stageRef = useRef(null);
   const dragging = useRef(false);
@@ -289,16 +296,16 @@ function Polish() {
 
             <div className="polish-price">
               {/* 👉 Tarif modifiable dans data.js (polish.price) */}
-              <div className="pprice-row"><Icon name="badge-check" /> <span>Polissage carrosserie</span></div>
+              <div className="pprice-row"><Icon name="badge-check" /> <span>{U.polish.quoteLabel}</span></div>
               <div className="pprice-row pprice-amount"><Icon name="sparkles" /> <span>{P.price}</span></div>
             </div>
 
             <div className="polish-cta">
-              <button className="btn btn-primary" onClick={() => window.prefillBooking({ service: "Polissage carrosserie", note: "Demande de devis : Polissage carrosserie." })}>
-                <Icon name="file-text" /> Demander un devis polissage
+              <button className="btn btn-primary" onClick={() => window.prefillBooking({ service: serviceName(2), note: U.polish.noteQuote })}>
+                <Icon name="file-text" /> {U.polish.cta1}
               </button>
-              <a className="btn btn-wa" href={window.waLink("Bonjour KN Cleaning, je souhaite un devis pour un polissage carrosserie.")} target="_blank" rel="noopener">
-                <WhatsAppGlyph style={{ width: 18, height: 18 }} /> Réserver via WhatsApp
+              <a className="btn btn-wa" href={window.waLink(U.wa.polish)} target="_blank" rel="noopener">
+                <WhatsAppGlyph style={{ width: 18, height: 18 }} /> {U.polish.cta2}
               </a>
             </div>
           </div>
@@ -311,12 +318,12 @@ function Polish() {
               <img className="ba-img" src={P.after} alt="Carrosserie après polissage — effet miroir" draggable="false" />
               <img className="ba-img ba-before-img" src={P.before} alt="Carrosserie avant polissage" draggable="false"
                    style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }} />
-              <span className="ba-tagline tag-before">Avant</span>
-              <span className="ba-tagline tag-after">Après</span>
+              <span className="ba-tagline tag-before">{U.polish.before}</span>
+              <span className="ba-tagline tag-after">{U.polish.after}</span>
               <div className="ba-divider" style={{ left: split + "%" }}></div>
               <div className="ba-handle" style={{ left: split + "%" }}><Icon name="chevrons-left-right" /></div>
             </div>
-            <p className="polish-hint"><Icon name="move-horizontal" /> Faites glisser pour comparer avant / après</p>
+            <p className="polish-hint"><Icon name="move-horizontal" /> {U.polish.hint}</p>
           </div>
         </div>
       </div>
