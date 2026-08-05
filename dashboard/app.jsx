@@ -1,0 +1,283 @@
+/* ============================================================================
+   KN CLEANING — DASHBOARD · Navigation, layout, routeur (interface premium)
+   Structure seule : contenus d'exemple, aucune logique métier connectée.
+   ============================================================================ */
+const { useState, useEffect } = React;
+
+function DIcon({ name }) { return <i data-lucide={name}></i>; }
+function drawIcons() { if (window.lucide) { try { window.lucide.createIcons(); } catch (e) {} } }
+
+const DNAV = [
+  { group: "Général", items: [
+    { id: "", icon: "layout-dashboard", label: "Tableau de bord" },
+    { id: "calendrier", icon: "calendar-days", label: "Calendrier" },
+    { id: "taches", icon: "check-square", label: "Tâches" },
+    { id: "contenu", icon: "pencil-ruler", label: "Contenu du site" },
+  ]},
+  { group: "Gestion", items: [
+    { id: "reservations", icon: "clipboard-list", label: "Rendez-vous" },
+    { id: "clients", icon: "users", label: "Clients" },
+    { id: "vehicules", icon: "car", label: "Véhicules" },
+    { id: "services", icon: "sparkles", label: "Services" },
+    { id: "paiements", icon: "wallet", label: "Paiements" },
+  ]},
+  { group: "Configuration", items: [
+    { id: "disponibilites", icon: "clock", label: "Disponibilités" },
+    { id: "statistiques", icon: "bar-chart-3", label: "Statistiques" },
+    { id: "parametres", icon: "settings", label: "Paramètres" },
+  ]},
+];
+const DTITLES = {};
+DNAV.forEach((g) => g.items.forEach((i) => { DTITLES[i.id] = i.label; }));
+
+function parseDRoute() {
+  const h = (location.hash || "#/").replace(/^#\/?/, "").split("/").filter(Boolean);
+  return { page: h[0] || "", param: h[1] };
+}
+
+/* ---- Sidebar ---- */
+function DSidebar({ page, open, onClose }) {
+  useEffect(drawIcons);
+  const go = (id) => (e) => { e.preventDefault(); onClose(); location.hash = "#/" + id; };
+  return (
+    <>
+      <div className={"dside-back" + (open ? " open" : "")} onClick={onClose}></div>
+      <aside className={"dside" + (open ? " open" : "")}>
+        <div className="dside-brand">
+          <span className="db-logo"><img src="../assets/logo-kn.png" alt="" /></span>
+          <div><div className="db-name">KN Cleaning</div><div className="db-sub">Dashboard</div></div>
+        </div>
+        <nav className="dside-nav">
+          {DNAV.map((g) => (
+            <React.Fragment key={g.group}>
+              <div className="dside-group">{g.group}</div>
+              {g.items.map((it) => (
+                <a key={it.id} href={"#/" + it.id} className={"dside-link" + (page === it.id ? " active" : "")} onClick={go(it.id)}>
+                  <DIcon name={it.icon} /> {it.label}
+                </a>
+              ))}
+            </React.Fragment>
+          ))}
+        </nav>
+        <div className="dside-foot">
+          <button className="dside-logout"><DIcon name="log-out" /> Déconnexion</button>
+        </div>
+      </aside>
+    </>
+  );
+}
+
+/* ---- Topbar ---- */
+function DTopbar({ page, onBurger }) {
+  useEffect(drawIcons);
+  const today = new Date().toLocaleDateString("fr-BE", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  return (
+    <div className="dtop">
+      <button className="dburger" onClick={onBurger} aria-label="Menu"><DIcon name="menu" /></button>
+      <div>
+        <div className="dtop-title">{DTITLES[page] || "Tableau de bord"}</div>
+        <div className="dtop-date">{today}</div>
+      </div>
+      <div className="dtop-actions">
+        <div className="dtop-search"><DIcon name="search" /> Rechercher… <span className="kbd">⌘K</span></div>
+        <button className="dbtn dbtn-primary"><DIcon name="plus" /><span className="dnew-label">Nouveau</span></button>
+        <button className="icon-btn3" aria-label="Notifications"><DIcon name="bell" /></button>
+        <div className="dtop-profile">
+          <span className="dtop-avatar">KN</span>
+          <span className="dp-meta"><span className="dp-name" style={{ display: "block" }}>KN Cleaning</span><span className="dp-role">Administrateur</span></span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---- Blocs réutilisables ---- */
+function DStat({ icon, tone, label, trend, up }) {
+  return (
+    <div className="dstat">
+      <div className="dstat-top">
+        <span className={"dstat-ico " + (tone || "")}><DIcon name={icon} /></span>
+        {trend ? <span className={"dstat-trend " + (up ? "up" : "down")}><DIcon name={up ? "trending-up" : "trending-down"} /> {trend}</span> : null}
+      </div>
+      <div className="dstat-val">—</div>
+      <div className="dstat-label">{label}</div>
+    </div>
+  );
+}
+function DPlaceholder({ icon, title, sub }) {
+  return (
+    <div className="dplace">
+      <span className="dpi"><DIcon name={icon || "layout"} /></span>
+      <div className="dp-t">{title}</div>
+      <div className="dp-s">{sub || "Structure prête. Le contenu et les fonctionnalités seront développés à l'étape suivante."}</div>
+    </div>
+  );
+}
+/* Squelette de tableau élégant (aperçu de structure) */
+function DTablePreview({ cols, rows }) {
+  return (
+    <div className="dcard dcard-hover">
+      <div className="dtable-wrap">
+        <table className="dtable dcards-mob">
+          <thead><tr>{cols.map((c) => <th key={c}>{c}</th>)}</tr></thead>
+          <tbody>
+            {rows.map((r, i) => (
+              <tr key={i}>{r.map((cell, j) => <td key={j} data-label={cols[j]}>{cell}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+function Avatar({ name }) {
+  const initials = name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+  return <span className="dcell-avatar">{initials}</span>;
+}
+function Badge({ tone, children }) { return <span className={"dbadge db-" + tone}>{children}</span>; }
+
+/* ---- Pages ---- */
+function PDashboard() {
+  useEffect(drawIcons);
+  const chart = [40, 62, 48, 75, 58, 90, 70, 82, 55, 68, 95, 78, 60, 88];
+  const max = Math.max(...chart);
+  return (
+    <div className="dpage dgap">
+      <div className="dstat-grid">
+        <DStat icon="calendar-check" label="Rendez-vous aujourd'hui" trend="+12%" up />
+        <DStat icon="calendar-days" label="Cette semaine" trend="+8%" up />
+        <DStat icon="banknote" tone="green" label="Encaissé ce mois" trend="+23%" up />
+        <DStat icon="hourglass" tone="amber" label="Reste à recevoir" trend="-4%" up={false} />
+      </div>
+      <div className="dtwo">
+        <div className="dcard dcard-hover">
+          <div className="dcard-head"><h3>Revenus · 14 jours</h3><span className="dseg"><button className="active">14 j</button><button>30 j</button><button>90 j</button></span></div>
+          <div className="dcard-pad">
+            <div className="dchart">
+              {chart.map((v, i) => (
+                <div className="dchart-col" key={i}><div className="dchart-bar" style={{ height: (v / max * 100) + "%" }}></div><span className="dchart-x">{i + 1}</span></div>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div className="dcard dcard-hover">
+          <div className="dcard-head"><h3>Prochains rendez-vous</h3><a className="dch-link" href="#/calendrier">Voir <DIcon name="arrow-right" /></a></div>
+          <div className="dcard-pad" style={{ paddingTop: 6, paddingBottom: 6 }}>
+            {[["09:00", "Detailing complet", "SUV noir"], ["11:30", "Nettoyage intérieur", "Berline"], ["14:00", "Polissage", "Citadine"], ["16:30", "Pack complet", "Utilitaire"]].map((r, i) => (
+              <div className="drow" key={i}>
+                <span className="drow-time">{r[0]}</span>
+                <div className="drow-main"><div className="dr-t">{r[1]}</div><div className="dr-s">{r[2]}</div></div>
+                <Badge tone={i === 0 ? "blue" : "gray"}>{i === 0 ? "Confirmé" : "À venir"}</Badge>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="dcard dcard-hover">
+        <div className="dcard-head"><h3>Rendez-vous récents</h3><a className="dch-link" href="#/reservations">Tout voir <DIcon name="arrow-right" /></a></div>
+        <div className="dtable-wrap">
+          <table className="dtable dcards-mob">
+            <thead><tr><th>Client</th><th>Service</th><th>Date</th><th>Montant</th><th>Statut</th></tr></thead>
+            <tbody>
+              {[["Yassine B.", "Detailing complet", "05 août", "119,90 €", ["green", "Payé"]],
+                ["Sarah L.", "Pack complet", "04 août", "119,90 €", ["blue", "Confirmé"]],
+                ["Mehdi K.", "Nettoyage intérieur", "03 août", "69,90 €", ["amber", "Acompte"]],
+                ["Nadia B.", "Polissage", "02 août", "179,00 €", ["gray", "En attente"]]].map((r, i) => (
+                <tr key={i}>
+                  <td data-label="Client"><div className="dcell-user"><Avatar name={r[0]} /><span className="t-strong">{r[0]}</span></div></td>
+                  <td data-label="Service">{r[1]}</td>
+                  <td data-label="Date" className="t-muted">{r[2]}</td>
+                  <td data-label="Montant" className="t-strong">{r[3]}</td>
+                  <td data-label="Statut"><Badge tone={r[4][0]}>{r[4][1]}</Badge></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function PList({ intro, cols, rows, toolbar }) {
+  useEffect(drawIcons);
+  return (
+    <div className="dpage dgap">
+      {intro ? <p className="dpage-intro">{intro}</p> : null}
+      {toolbar !== false ? (
+        <div className="dtoolbar">
+          <div className="dsearch"><DIcon name="search" /><input placeholder="Rechercher…" /></div>
+          <select className="dfilter"><option>Tous les statuts</option></select>
+          <button className="dbtn dbtn-ghost"><DIcon name="sliders-horizontal" /> Filtres</button>
+        </div>
+      ) : null}
+      <DTablePreview cols={cols} rows={rows} />
+    </div>
+  );
+}
+
+function PGeneric({ icon, title, intro, sub }) {
+  useEffect(drawIcons);
+  return <div className="dpage dgap">{intro ? <p className="dpage-intro">{intro}</p> : null}<DPlaceholder icon={icon} title={title} sub={sub} /></div>;
+}
+
+const PAGES = {
+  "": PDashboard,
+  calendrier: () => { useEffect(drawIcons); return <div className="dpage dgap"><p className="dpage-intro">Vues calendrier des rendez-vous — cliquez un jour pour créer, un rendez-vous pour l'ouvrir.</p><DCalendar onEvent={(b) => window.__dOpenDetail && window.__dOpenDetail(b)} onNew={(i) => window.__dOpenNew && window.__dOpenNew(i)} /><DCalHost /></div>; },
+  taches: TasksPage,
+  contenu: ContentEditorPage,
+  reservations: ReservationsPage,
+  clients: () => <PList intro="Base clients et historique."
+    cols={["Client", "Téléphone", "Véhicule", "Visites", "Total"]}
+    rows={[
+      [<div className="dcell-user"><Avatar name="Yassine B." /><span className="t-strong">Yassine Benali</span></div>, "0477 …", "BMW Série 3", "4", "479,60 €"],
+      [<div className="dcell-user"><Avatar name="Sarah L." /><span className="t-strong">Sarah Lambert</span></div>, "0499 …", "Audi A4", "2", "239,80 €"],
+      [<div className="dcell-user"><Avatar name="Mehdi K." /><span className="t-strong">Mehdi Khan</span></div>, "0488 …", "Renault Clio", "6", "419,40 €"],
+    ]} />,
+  vehicules: () => <PGeneric icon="car" title="Véhicules" intro="Véhicules rattachés aux clients." />,
+  services: () => <PList intro="Catalogue des prestations." toolbar={false}
+    cols={["Service", "Durée", "Prix", "Statut"]}
+    rows={[
+      ["Nettoyage intérieur", "90 min", "69,90 €", <Badge tone="green">Actif</Badge>],
+      ["Nettoyage complet", "150 min", "119,90 €", <Badge tone="green">Actif</Badge>],
+      ["Polissage", "180 min", "179,00 €", <Badge tone="green">Actif</Badge>],
+    ]} />,
+  paiements: () => <PGeneric icon="wallet" title="Paiements" intro="Encaissements, acomptes et soldes." />,
+  disponibilites: () => <PGeneric icon="clock" title="Disponibilités" intro="Horaires d'ouverture et créneaux bloqués." />,
+  statistiques: () => <PGeneric icon="bar-chart-3" title="Statistiques" intro="Chiffre d'affaires, panier moyen et tendances." />,
+  parametres: () => <PGeneric icon="settings" title="Paramètres" intro="Informations de l'entreprise et préférences." />,
+};
+
+/* Hôte des modales pour la page Calendrier autonome */
+function DCalHost() {
+  const [modal, setModal] = useState(null);
+  const [detail, setDetail] = useState(null);
+  useEffect(() => { window.__dOpenNew = (i) => setModal({ initial: i || null }); window.__dOpenDetail = (b) => setDetail(b); return () => { window.__dOpenNew = null; window.__dOpenDetail = null; }; }, []);
+  return (<>{modal ? <DBookingModal initial={modal.initial} onClose={() => setModal(null)} /> : null}{detail ? <DBookingDetail booking={detail} onClose={() => setDetail(null)} onEdit={(b) => { setDetail(null); setModal({ initial: b }); }} /> : null}</>);
+}
+
+function DashApp() {
+  const [route, setRoute] = useState(parseDRoute());
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    // Données locales (services + démo) au premier lancement
+    if (window.KNSeed) window.KNSeed.ensureSeeded();
+    const onHash = () => { setRoute(parseDRoute()); setOpen(false); window.scrollTo(0, 0); };
+    if (!location.hash) location.hash = "#/";
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+  useEffect(drawIcons);
+  const Page = PAGES[route.page] || PDashboard;
+  return (
+    <div className="dash-shell">
+      <DSidebar page={route.page} open={open} onClose={() => setOpen(false)} />
+      <div className="dash-main">
+        <DTopbar page={route.page} onBurger={() => setOpen(true)} />
+        <div className="dash-content"><Page /></div>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("dash-root")).render(<><DashApp /><DToastHost /></>);
