@@ -38,6 +38,7 @@
     if (content.business) KN.business = deepMerge(KN.business, content.business);
     if (content.reviews) KN.reviews = content.reviews;
     if (content.faq) KN.faq = content.faq;
+    if (content.availability) KN.availability = deepMerge(KN.availability, content.availability);
     return KN;
   }
 

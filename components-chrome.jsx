@@ -96,9 +96,6 @@ function Header() {
 
         <div className="header-actions">
           <LangToggle className="lang-desktop" />
-          <a className="icon-btn" href={window.waLink(U.wa.header)} target="_blank" rel="noopener" aria-label="WhatsApp">
-            <WhatsAppGlyph />
-          </a>
           <a className="btn btn-primary" href="#reservation" onClick={go("reservation")}>{U.header.book}</a>
           <button className="burger" onClick={() => setOpen(true)} aria-label="Menu"><Icon name="menu" /></button>
         </div>

@@ -142,13 +142,13 @@ p { margin: 0; }
 }
 .nav a:hover { color: var(--brand); }
 .nav a:hover::after { width: 100%; }
-.header-actions { display: flex; align-items: center; gap: var(--space-3); }
-/* Sélecteur de langue FR | NL */
-.lang-toggle { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: var(--radius-pill); border: 1.5px solid var(--border); background: var(--white); }
-.lang-opt { background: none; border: none; padding: 4px 7px; border-radius: var(--radius-pill); font-family: var(--font-body); font-size: var(--text-sm); font-weight: var(--weight-bold); color: var(--ink-400); letter-spacing: 0.02em; transition: color var(--dur-base), background var(--dur-base); }
+.header-actions { display: flex; align-items: center; gap: var(--space-4); }
+/* Sélecteur de langue FR | NL — pastille segmentée premium */
+.lang-toggle { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: var(--radius-pill); border: 1.5px solid var(--border); background: var(--mist); }
+.lang-opt { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; background: none; border: none; padding: 5px 9px; border-radius: var(--radius-pill); font-family: var(--font-body); font-size: var(--text-sm); font-weight: var(--weight-bold); color: var(--ink-400); letter-spacing: 0.02em; line-height: 1; transition: color var(--dur-base), background var(--dur-base), box-shadow var(--dur-base); }
 .lang-opt:hover { color: var(--brand); }
-.lang-opt.active { color: var(--on-brand); background: var(--brand); }
-.lang-sep { color: var(--line); font-weight: 400; }
+.lang-opt.active { color: var(--brand); background: var(--white); box-shadow: var(--shadow-xs); }
+.lang-sep { display: none; }
 .lang-drawer { display: none; }
 .icon-btn {
   display: inline-grid; place-items: center; width: 44px; height: 44px;
@@ -742,8 +742,9 @@ p { margin: 0; }
   .nav { display: none; }
   .burger { display: grid; }
   .header-actions .btn-primary { display: none; }
-  .lang-desktop { display: none; }
-  .lang-drawer { display: inline-flex; align-self: flex-start; margin-bottom: var(--space-6); }
+  /* Le sélecteur FR|NL reste VISIBLE dans le header sur mobile (jamais caché dans le menu) */
+  .lang-desktop { display: inline-flex; }
+  .lang-drawer { display: none; }
 }
 @media (max-width: 920px) {
   :root { --section-y: 80px; }
@@ -769,6 +770,9 @@ p { margin: 0; }
   .footer-brand { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
+  .lang-desktop { padding: 3px; gap: 2px; }
+  .lang-opt { min-width: 34px; padding: 6px 9px; font-size: var(--text-sm); }
+  .burger { width: 40px; height: 40px; }
   :root { --gutter: 18px; }
   .options-grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-3); }
   .ms-card { padding: var(--space-6); }

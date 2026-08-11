@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>KN Cleaning — Mon agenda</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..800&family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/png" href="assets/logo-kn.png" />
+<link rel="stylesheet" href="tokens.css" />
+<style>
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--mist);font-family:var(--font-body);color:var(--ink-900);-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;padding:24px 18px 60px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.top img{height:46px}
+.top h1{font-family:var(--font-display);font-size:1.25rem;margin:0;letter-spacing:-0.01em}
+.top .sub{font-size:.78rem;color:var(--ink-400)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm);padding:18px}
+.help{display:flex;gap:9px;align-items:flex-start;background:var(--blue-50);border:1px solid var(--blue-100);border-radius:var(--radius-md);padding:12px 14px;font-size:.86rem;color:var(--blue-800);line-height:1.5;margin-bottom:16px}
+.help b{font-weight:700}
+.nav{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.nav button{width:40px;height:40px;border-radius:12px;border:1.5px solid var(--line);background:var(--white);font-size:1.1rem;color:var(--ink-700);cursor:pointer;transition:all .2s}
+.nav button:hover{border-color:var(--brand);color:var(--brand)}
+.nav .month{flex:1;text-align:center;font-family:var(--font-display);font-weight:700;font-size:1.05rem;text-transform:capitalize}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dow{text-align:center;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-400);padding-bottom:4px}
+.day{aspect-ratio:1;border:1.5px solid var(--line);border-radius:12px;background:var(--white);font-family:var(--font-body);font-size:.95rem;font-weight:600;color:var(--ink-800);cursor:pointer;display:grid;place-items:center;position:relative;transition:all .18s var(--ease-out)}
+.day:hover{border-color:var(--brand);transform:translateY(-1px)}
+.day.out{opacity:.25;pointer-events:none}
+.day.past{opacity:.3;pointer-events:none;background:var(--mist)}
+.day.today{border-color:var(--brand);box-shadow:0 0 0 2px var(--focus-ring)}
+.day.blocked{background:var(--danger-bg);border-color:var(--danger);color:var(--danger)}
+.day.blocked::after{content:"";position:absolute;left:18%;right:18%;height:2px;background:var(--danger);border-radius:2px;transform:rotate(-18deg)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:.8rem;color:var(--ink-500)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.dot{width:14px;height:14px;border-radius:5px;border:1.5px solid var(--line);background:var(--white);display:inline-block}
+.dot.b{background:var(--danger-bg);border-color:var(--danger)}
+.actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.btn{flex:1;min-width:150px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 18px;border-radius:var(--radius-pill);font-weight:600;font-size:.92rem;border:1.5px solid transparent;cursor:pointer;transition:all .2s var(--ease-out)}
+.btn-p{background:var(--brand);color:#fff;box-shadow:var(--shadow-brand)}
+.btn-p:hover{background:var(--brand-hover);transform:translateY(-1px)}
+.btn-g{background:var(--white);color:var(--ink-800);border-color:var(--line)}
+.btn-g:hover{border-color:var(--brand);color:var(--brand)}
+.status{margin-top:14px;font-size:.82rem;color:var(--ink-400);text-align:center}
+.saved{background:var(--success-bg);color:#157a44;border-radius:var(--radius-pill);padding:9px 14px;font-weight:700;font-size:.85rem;display:none;text-align:center;margin-top:14px}
+.saved.on{display:block}
+.count{font-size:.85rem;color:var(--ink-500);margin-top:12px}
+.count b{color:var(--danger)}
+@media(max-width:420px){.day{font-size:.85rem}.wrap{padding:16px 12px 50px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <img src="assets/logo-kn.png" alt="KN Cleaning" />
+    <div><h1>Mon agenda</h1><div class="sub">Gérez vos jours indisponibles</div></div>
+  </div>
+
+  <div class="card">
+    <div class="help">
+      <div><b>Comment ça marche :</b> cliquez sur un jour pour le <b>bloquer</b> (congé, complet…). Recliquez pour le libérer. Puis cliquez sur <b>Publier</b> — les jours bloqués deviennent automatiquement indisponibles sur votre site.</div>
+    </div>
+
+    <div class="nav">
+      <button id="prev" aria-label="Mois précédent">‹</button>
+      <div class="month" id="month"></div>
+      <button id="next" aria-label="Mois suivant">›</button>
+    </div>
+
+    <div class="grid" id="dows"></div>
+    <div class="grid" id="days" style="margin-top:6px"></div>
+
+    <div class="legend">
+      <span><i class="dot"></i> Disponible</span>
+      <span><i class="dot b"></i> Bloqué</span>
+    </div>
+    <div class="count" id="count"></div>
+
+    <div class="actions">
+      <button class="btn btn-g" id="clear">Tout libérer</button>
+      <button class="btn btn-p" id="publish">Publier sur le site</button>
+    </div>
+    <div class="saved" id="saved">✓ Publié — votre site est à jour</div>
+    <div class="status" id="status"></div>
+  </div>
+</div>
+
+<script src="supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="site-content.js"></script>
+<script>
+(function(){
+  var MONTHS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+  var DOWS=["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];
+  var cursor=new Date(); cursor.setDate(1);
+  var pad=function(n){return String(n).padStart(2,"0");};
+  var ymd=function(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());};
+  var today=ymd(new Date());
+
+  // Jours bloqués déjà publiés
+  var published=(window.KNContent&&window.KNContent.readLocal())||{};
+  var blocked=(published.availability&&published.availability.blocked)||[];
+  var set=new Set(blocked);
+
+  document.getElementById("dows").innerHTML=DOWS.map(function(d){return '<div class="dow">'+d+'</div>';}).join("");
+
+  function render(){
+    document.getElementById("month").textContent=MONTHS[cursor.getMonth()]+" "+cursor.getFullYear();
+    var first=new Date(cursor.getFullYear(),cursor.getMonth(),1);
+    var start=new Date(first); start.setDate(1-((first.getDay()+6)%7));
+    var html="";
+    for(var i=0;i<42;i++){
+      var d=new Date(start); d.setDate(start.getDate()+i);
+      var key=ymd(d);
+      var cls="day";
+      if(d.getMonth()!==cursor.getMonth()) cls+=" out";
+      else if(key<today) cls+=" past";
+      if(key===today) cls+=" today";
+      if(set.has(key)) cls+=" blocked";
+      html+='<button class="'+cls+'" data-d="'+key+'">'+d.getDate()+'</button>';
+    }
+    document.getElementById("days").innerHTML=html;
+    document.getElementById("count").innerHTML=set.size?("<b>"+set.size+"</b> jour(s) bloqué(s) au total"):"Aucun jour bloqué";
+  }
+  document.getElementById("days").addEventListener("click",function(e){
+    var b=e.target.closest(".day"); if(!b)return;
+    var k=b.getAttribute("d")||b.dataset.d;
+    if(set.has(k)) set.delete(k); else set.add(k);
+    document.getElementById("saved").classList.remove("on");
+    render();
+  });
+  document.getElementById("prev").onclick=function(){cursor.setMonth(cursor.getMonth()-1);render();};
+  document.getElementById("next").onclick=function(){cursor.setMonth(cursor.getMonth()+1);render();};
+  document.getElementById("clear").onclick=function(){
+    if(!set.size)return;
+    if(confirm("Libérer tous les jours bloqués ?")){set.clear();render();document.getElementById("saved").classList.remove("on");}
+  };
+  document.getElementById("publish").onclick=function(){
+    var list=Array.from(set).sort();
+    var prev=(window.KNContent&&window.KNContent.readLocal())||{};
+    var payload=Object.assign({},prev,{availability:{blocked:list}});
+    window.KNContent.publish(payload);
+    document.getElementById("saved").classList.add("on");
+    document.getElementById("status").textContent="Dernière publication : "+new Date().toLocaleString("fr-BE");
+  };
+  if(published.updatedAt) document.getElementById("status").textContent="Dernière publication : "+new Date(published.updatedAt).toLocaleString("fr-BE");
+  render();
+})();
+</script>
+</body>
+</html>

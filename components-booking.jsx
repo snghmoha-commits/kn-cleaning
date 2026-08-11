@@ -28,6 +28,23 @@ function Booking() {
   }, []);
 
   const set = (k) => (e) => setForm((p) => ({ ...p, [k]: e.target.value }));
+
+  // Jours bloqués publiés depuis l'agenda (agenda.html)
+  const [dateErr, setDateErr] = useState("");
+  const blockedDays = (() => {
+    const c = window.KNContent && window.KNContent.readLocal();
+    return (c && c.availability && c.availability.blocked) || [];
+  })();
+  const onDateChange = (e) => {
+    const v = e.target.value;
+    if (v && blockedDays.indexOf(v) !== -1) {
+      setDateErr(U.errDateBlocked || "Cette date n'est pas disponible — choisissez-en une autre.");
+      setForm((p) => ({ ...p, date: "" }));
+      return;
+    }
+    setDateErr("");
+    setForm((p) => ({ ...p, date: v }));
+  };
   const toggleExtra = (x) =>
     setExtras((p) => (p.includes(x) ? p.filter((y) => y !== x) : [...p, x]));
 
@@ -157,7 +174,8 @@ function Booking() {
               </div>
               <div className="field">
                 <label>{U.fDate}</label>
-                <input type="date" value={form.date} onChange={set("date")} />
+                <input type="date" value={form.date} min={new Date().toISOString().slice(0,10)} onChange={onDateChange} className={dateErr ? "invalid" : ""} />
+                {dateErr ? <span className="err">{dateErr}</span> : null}
               </div>
               <div className="field">
                 <label>{U.fTime}</label>
