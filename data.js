@@ -56,7 +56,7 @@ window.KN_FR = {
       { icon: "map-pin",    t: "Intervention rapide partout en Belgique" },
     ],
     cta: "Demander un devis",
-    image: "assets/van-kn.jpg",
+    image: "assets/hero-van.jpg",
   },
 
   /* ----------------------------------------------------------------- SERVICES */
@@ -277,14 +277,14 @@ window.KN_FR = {
   // Galerie "Nos réalisations" — 6 cartes photos.
   // 👉 Remplacez "img" par le chemin de vos propres photos quand vous les avez.
   gallery: {
-    subtitle: "Découvrez quelques exemples de prestations réalisées par KN Cleaning : nettoyage intérieur, lavage mousse, jantes, sièges, coffre et finition miroir.",
+    subtitle: "Des interventions réelles réalisées par KN Cleaning : extérieur, tableau de bord, volant, aérateurs, tapis et finitions soignées.",
     items: [
-      { img: "assets/r-jantes.png",    title: "Jantes brillantes",  text: "Nettoyage en profondeur pour des jantes propres, nettes et éclatantes." },
-      { img: "assets/r-interieur.png", title: "Intérieur propre",   text: "Aspiration complète et nettoyage des surfaces pour un habitacle frais et soigné." },
-      { img: "assets/r-sieges.png",    title: "Sièges nettoyés",    text: "Shampoing et soin des sièges pour un rendu propre, confortable et agréable." },
-      { img: "assets/r-mousse.png",    title: "Lavage mousse",      text: "Prélavage à la mousse active pour retirer les saletés avant le nettoyage complet." },
-      { img: "assets/r-coffre.png",    title: "Coffre & détails",   text: "Nettoyage des zones souvent oubliées pour un résultat vraiment complet." },
-      { img: "assets/r-side.png",      title: "Finition miroir",    text: "Brillance profonde et rendu premium pour une carrosserie éclatante." },
+      { img: "assets/work-1.jpeg", title: "Soin extérieur",        text: "Traitement et protection de la carrosserie pour une finition nette et brillante." },
+      { img: "assets/work-4.jpeg", title: "Écran & tableau de bord", text: "Nettoyage minutieux à la microfibre pour des surfaces impeccables, sans traces." },
+      { img: "assets/work-5.jpeg", title: "Volant & finitions",    text: "Soin des zones de contact et des détails, pour un habitacle sain et agréable." },
+      { img: "assets/work-2.jpeg", title: "Aérateurs & grilles",   text: "Dépoussiérage précis au pinceau des moindres recoins de l'habitacle." },
+      { img: "assets/work-3.jpeg", title: "Tapis & moquettes",     text: "Nettoyage en profondeur des tapis pour retrouver un intérieur frais." },
+      { img: "assets/work-8.jpeg", title: "Coffre & utilitaires",  text: "Remise à neuf des coffres et véhicules de travail, sol et surfaces compris." },
     ],
   },
 

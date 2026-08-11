@@ -32,6 +32,13 @@ function App() {
     return () => { io.disconnect(); clearTimeout(t); };
   }, [lang]);
 
+  // Rafraîchit le contenu publié depuis le cloud (prix, services, photos, horaires…)
+  useEffect(() => {
+    if (window.KNContent && window.KNContent.refreshFromCloud) {
+      window.KNContent.refreshFromCloud(() => { if (window.__setAppLang) window.__setAppLang((l) => l); setLang((l) => l); });
+    }
+  }, []);
+
   return (
     <React.Fragment key={lang}>
       <Header />
