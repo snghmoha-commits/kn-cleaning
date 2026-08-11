@@ -24,7 +24,9 @@ function DBookingModal({ initial, onClose }) {
   const [errors, setErrors] = useState({});
   const [warn, setWarn] = useState([]);
   const [saving, setSaving] = useState(false);
-  const [custMode, setCustMode] = useState("existing");
+  // Une réservation venant du site (source "site") arrive sans client lié :
+  // on propose directement la création d'un nouveau client, même en édition.
+  const [custMode, setCustMode] = useState(editing && !initial.customerId ? "new" : "existing");
   const [custSearch, setCustSearch] = useState(editing ? "" : "");
   const [newCust, setNewCust] = useState({ firstName: "", lastName: "", phone: "", email: "" });
   const set = (k, v) => setForm((p) => ({ ...p, [k]: v }));
@@ -39,16 +41,20 @@ function DBookingModal({ initial, onClose }) {
   }, [custSearch, customers.length]);
   const custVehicles = form.customerId ? R.vehicle.where((v) => v.customerId === form.customerId && !v.archived) : [];
 
+  // Une réservation venant du site n'a pas encore de client lié : il faut
+  // pouvoir en choisir un existant ou en créer un nouveau, même en édition.
+  const needsCustomerPick = !editing || !form.customerId;
+
   const save = () => {
     if (saving) return;
-    if (custMode === "new" && !editing) { const cv = V.validateCustomer(newCust); if (!cv.ok) { setErrors((e) => ({ ...e, ...cv.errors, customer: "Client requis" })); return; } }
+    if (custMode === "new") { const cv = V.validateCustomer(newCust); if (!cv.ok) { setErrors((e) => ({ ...e, ...cv.errors, customer: "Client requis" })); return; } }
     const chk = V.validateBooking({ ...form, _newCustomer: custMode === "new" ? newCust : null }, editing ? initial.id : undefined);
     setErrors(chk.errors); setWarn(chk.warnings);
     if (!chk.ok) return;
     setSaving(true);
     setTimeout(() => {
       let customerId = form.customerId;
-      if (custMode === "new" && !editing) { const c = R.customer.create({ ...newCust, lang: "fr" }); customerId = c.id; }
+      if (custMode === "new") { const c = R.customer.create({ ...newCust, lang: "fr" }); customerId = c.id; }
       const data = { customerId, vehicleId: form.vehicleId, serviceId: form.serviceId, date: form.date, time: form.time, duration: Number(form.duration), price: Number(form.price), status: form.status, source: form.source, notes: form.notes };
       if (editing) R.booking.update(initial.id, data); else R.booking.create(data);
       dToast(editing ? "Rendez-vous modifié" : "Rendez-vous créé"); setSaving(false); onClose();
@@ -62,16 +68,16 @@ function DBookingModal({ initial, onClose }) {
       {warn.length ? <div className="dalert warn"><DIcon name="alert-triangle" /> {warn.join(" · ")}</div> : null}
 
       <div className="dsection-t">Client</div>
-      {!editing ? (
+      {needsCustomerPick ? (
         <div className="dseg" style={{ marginBottom: 12 }}>
           <button className={custMode === "existing" ? "active" : ""} onClick={() => setCustMode("existing")}>Existant</button>
           <button className={custMode === "new" ? "active" : ""} onClick={() => setCustMode("new")}>Nouveau</button>
         </div>
       ) : null}
-      {(custMode === "existing" || editing) ? (
+      {(custMode === "existing" || !needsCustomerPick) ? (
         <>
-          {!editing ? <DField label="Rechercher (nom, téléphone, plaque…)" error={errors.customer}><DText value={custSearch} onChange={setCustSearch} placeholder="Tapez pour rechercher" /></DField> : null}
-          {!editing && filtered.length ? <div className="dsugg">{filtered.map((c) => <button key={c.id} onClick={() => { set("customerId", c.id); set("vehicleId", ""); setCustSearch(c.firstName + " " + c.lastName); }}><DIcon name="user" /> {c.firstName} {c.lastName} · {c.phone}</button>)}</div> : null}
+          {needsCustomerPick ? <DField label="Rechercher (nom, téléphone, plaque…)" error={errors.customer}><DText value={custSearch} onChange={setCustSearch} placeholder="Tapez pour rechercher" /></DField> : null}
+          {needsCustomerPick && filtered.length ? <div className="dsugg">{filtered.map((c) => <button key={c.id} onClick={() => { set("customerId", c.id); set("vehicleId", ""); setCustSearch(c.firstName + " " + c.lastName); }}><DIcon name="user" /> {c.firstName} {c.lastName} · {c.phone}</button>)}</div> : null}
           {form.customerId ? <div className="dalert ok"><DIcon name="user-check" /> {(() => { const c = R.customer.byId(form.customerId); return c ? c.firstName + " " + c.lastName + " · " + c.phone : ""; })()}</div> : null}
         </>
       ) : (
@@ -129,6 +135,7 @@ function DBookingDetail({ booking, onClose, onEdit }) {
         {item("Prix", D.euro(b.price))}
         {item("Payé / Reste", D.euro(C.paidForBooking(b.id)) + " / " + D.euro(C.remainingForBooking(b)))}
       </div>
+      {b.clientMessage ? <div style={{ marginTop: 14 }}>{item("Message du site", <span style={{ whiteSpace: "pre-wrap" }}>{b.clientMessage}</span>)}</div> : null}
       {b.notes ? <div style={{ marginTop: 14 }}>{item("Notes", b.notes)}</div> : null}
       <div className="dsection-t" style={{ marginTop: 20 }}>Changer le statut</div>
       <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
@@ -243,7 +250,7 @@ function ReservationsPage() {
                     const c = cust(b.customerId), rest = C.remainingForBooking(b);
                     return (
                       <tr key={b.id}>
-                        <td data-label="Réf"><span className="mono t-strong">{b.ref}</span></td>
+                        <td data-label="Réf"><span className="mono t-strong">{b.ref}</span>{b.source === "site" ? <span className="dbadge db-blue" style={{ marginLeft: 6 }}><DIcon name="globe" /> Site</span> : null}</td>
                         <td data-label="Client"><div className="dcell-user"><span className="dcell-avatar">{(custName(b.customerId).split(" ").map((w) => w[0]).join("").slice(0, 2)).toUpperCase()}</span><span className="t-strong">{custName(b.customerId)}</span></div></td>
                         <td data-label="Service">{svcName(b.serviceId)}</td>
                         <td data-label="Date">{D.fmtDateFr(b.date)}<div className="t-muted" style={{ fontSize: 12 }}>{b.time}</div></td>

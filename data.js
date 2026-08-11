@@ -18,8 +18,8 @@ window.KN_FR = {
     phoneTel: "+32477741816",
     email: "K.N.Cleaning@hotmail.com",
     zone: "Toute la Belgique",
-    instagram: "https://instagram.com/",   // 👉 mettez votre lien Instagram
-    hours: "",
+    instagram: "https://www.instagram.com/k.n.cleaning/",
+    hours: "7j/7, sur rendez-vous",
   },
 
   /* ------------------------------------------------------------------- MARQUE */
@@ -315,12 +315,17 @@ window.KN_FR = {
   ],
 
   /* ---------------------------------------------------------------------- FAQ */
+  // 👉 Ces 8 questions correspondent aussi au schema FAQPage (index.html).
+  //    Si vous modifiez ce contenu, pensez à mettre à jour le JSON-LD FAQPage dans index.html pour qu'il reste identique.
   faq: [
-    { q: "Combien de temps dure un nettoyage ?", a: "Cela dépend du pack, du type de véhicule et de son état. Un nettoyage simple est rapide ; un detailing complet demande davantage de temps. Nous vous donnons une estimation à la réservation." },
-    { q: "Dois-je vider mon véhicule avant le rendez-vous ?", a: "Oui, retirez vos objets personnels : cela nous permet de nettoyer chaque zone efficacement." },
-    { q: "Les prix changent-ils selon l'état du véhicule ?", a: "Un supplément peut s'appliquer pour les véhicules très sales, les poils d'animaux, les odeurs fortes, la boue ou le sable. Tout est confirmé dans le devis." },
-    { q: "Proposez-vous des services pour entreprises ?", a: "Oui : véhicules de société, taxis, VTC, camionnettes, garages et flottes, avec un tarif adapté au volume." },
-    { q: "Comment réserver ?", a: "Via le formulaire du site ou directement sur WhatsApp. Vous recevez une confirmation rapidement." },
+    { q: "KN Cleaning se déplace-t-il à domicile à Bruxelles ?", a: "Oui. KN Cleaning est un service de nettoyage automobile mobile : nous intervenons directement chez vous ou sur votre lieu de travail, à Bruxelles et dans sa périphérie, avec tout le matériel professionnel embarqué." },
+    { q: "Combien coûte un nettoyage de voiture à Bruxelles ?", a: "Le Pack Intérieur démarre à 69,90 €, le Pack Complet (intérieur + extérieur) à 119,90 €, le Pack Premium Detail à 149,90 € et le Pack Golden (nettoyage complet + polissage) à 329,90 €. Un supplément peut s'appliquer selon la catégorie et l'état du véhicule." },
+    { q: "Combien de temps dure un nettoyage ou un detailing complet ?", a: "Cela dépend du pack, du type de véhicule et de son état. Un nettoyage simple est rapide ; un detailing complet demande davantage de temps. Une estimation est donnée à la réservation." },
+    { q: "Dois-je vider mon véhicule avant le rendez-vous ?", a: "Oui, retirez vos objets personnels avant l'intervention : cela permet de nettoyer chaque zone efficacement." },
+    { q: "Les prix changent-ils selon l'état du véhicule ?", a: "Un supplément peut s'appliquer pour les véhicules très sales, les poils d'animaux, les odeurs fortes, la boue ou le sable. Le montant est confirmé lors du devis." },
+    { q: "KN Cleaning propose-t-il un service pour les entreprises et flottes à Bruxelles ?", a: "Oui : véhicules de société, taxis, VTC, camionnettes, garages et flottes automobiles, avec un tarif adapté au volume et un nettoyage régulier possible sur demande." },
+    { q: "Quel est le prix d'un polissage de carrosserie ?", a: "Le polissage carrosserie démarre à 179 €. Il réduit les micro-rayures, ravive la peinture et donne un effet miroir, idéal avant une vente." },
+    { q: "Comment réserver un nettoyage de voiture à Bruxelles ?", a: "Via le formulaire du site ou directement sur WhatsApp au 0477 74 18 16. Une confirmation et un devis précis sont envoyés rapidement." },
   ],
 
   /* ------------------------------------------------ RÉSERVATION EN LIGNE (Calendly) */

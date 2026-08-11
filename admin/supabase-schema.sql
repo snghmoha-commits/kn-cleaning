@@ -81,3 +81,13 @@ begin
       'create policy "auth_all" on %I for all to authenticated using (true) with check (true);', t);
   end loop;
 end $$;
+
+-- Formulaire de réservation du site public --------------------------------
+-- Un visiteur non connecté (rôle "anon") peut UNIQUEMENT créer une demande
+-- de rendez-vous "en attente" — il ne peut ni la lire, ni la modifier, ni la
+-- supprimer, ni définir un client, un prix ou un statut différent de "pending".
+-- L'admin la valide ensuite manuellement depuis le dashboard.
+drop policy if exists "anon_insert_site_booking" on bookings;
+create policy "anon_insert_site_booking" on bookings
+  for insert to anon
+  with check (status = 'pending' and source = 'site' and customer_id is null and price is null);

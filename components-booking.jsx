@@ -79,12 +79,23 @@ function Booking() {
     return L.join("\n");
   };
 
+  // Enregistre la demande côté cloud (statut "en attente") en plus du message
+  // WhatsApp / e-mail : elle apparaît dans le dashboard pour validation manuelle.
+  // Best-effort — ne bloque jamais l'envoi WhatsApp / e-mail si ça échoue.
+  const sendToDashboard = () => {
+    if (window.KNContent && window.KNContent.submitBookingRequest) {
+      window.KNContent.submitBookingRequest({ date: form.date, time: form.time, message: buildMessage() });
+    }
+  };
+
   const submitWhatsApp = () => {
     if (!validate()) { window.scrollToId("reservation"); return; }
+    sendToDashboard();
     window.open(window.waLink(buildMessage()), "_blank");
   };
   const submitEmail = () => {
     if (!validate()) { window.scrollToId("reservation"); return; }
+    sendToDashboard();
     window.location.href = window.mailtoLink(U.mailSubject + " " + form.name, buildMessage());
   };
 

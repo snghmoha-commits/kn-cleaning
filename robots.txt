@@ -1,4 +1,58 @@
+# KN Cleaning — robots.txt
+# Le site public est une page unique (index.html). /admin, /dashboard et
+# /agenda.html sont des outils internes de gestion, exclus de l'indexation.
+
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /agenda.html
+
+# Robots IA — explicitement autorisés à lire le site pour répondre aux
+# questions des utilisateurs (ChatGPT, Perplexity, Claude, Google AI Overviews).
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /dashboard/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin/
+Disallow: /dashboard/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /dashboard/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /dashboard/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /admin/
+Disallow: /dashboard/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /dashboard/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /admin/
+Disallow: /dashboard/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /admin/
+Disallow: /dashboard/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /dashboard/
 
 Sitemap: https://kncleaning.com/sitemap.xml

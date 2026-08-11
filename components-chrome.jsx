@@ -81,7 +81,7 @@ function Header() {
       <div className="container header-inner">
         <a href="#accueil" className="brand-lockup" onClick={go("accueil")} aria-label="KN Cleaning — accueil">
           {/* 👉 Logo : assets/logo-kn.png */}
-          <img src="assets/logo-kn.png" alt="KN Cleaning" />
+          <img src="assets/logo-kn.png" alt="KN Cleaning — nettoyage et detailing automobile à Bruxelles" />
           <span className="bl-text">
             <span className="bl-name">KN Cleaning</span>
             <span className="bl-sub">{U.header.brandSub}</span>

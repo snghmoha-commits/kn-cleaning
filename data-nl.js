@@ -236,11 +236,14 @@ window.KN_NL = {
   ],
 
   faq: [
-    { q: "Hoelang duurt een reiniging?", a: "Dat hangt af van het pakket, het type voertuig en de staat ervan. Een eenvoudige reiniging gaat snel; een volledige detailing vraagt meer tijd. U krijgt een inschatting bij de reservatie." },
-    { q: "Moet ik mijn voertuig leegmaken vóór de afspraak?", a: "Ja, verwijder uw persoonlijke spullen: zo kunnen wij elke zone efficiënt reinigen." },
-    { q: "Veranderen de prijzen volgens de staat van het voertuig?", a: "Een toeslag kan gelden voor sterk vervuilde voertuigen, dierenharen, sterke geuren, modder of zand. Alles wordt in de offerte bevestigd." },
-    { q: "Bieden jullie diensten voor bedrijven aan?", a: "Ja: bedrijfsvoertuigen, taxi's, VTC, bestelwagens, garages en vloten, met een tarief aangepast aan het volume." },
-    { q: "Hoe reserveren?", a: "Via het formulier op de site of rechtstreeks via WhatsApp. U krijgt snel een bevestiging." },
+    { q: "Komt KN Cleaning aan huis in Brussel?", a: "Ja. KN Cleaning is een mobiele autoreinigingsdienst: wij komen rechtstreeks naar u thuis of naar uw werkplek, in Brussel en omstreken, met alle professionele uitrusting aan boord." },
+    { q: "Hoeveel kost een autoreiniging in Brussel?", a: "Het Interieur Pakket start vanaf 69,90 €, het Volledig Pakket (interieur + exterieur) vanaf 119,90 €, het Premium Detail Pakket vanaf 149,90 € en het Golden Pakket (volledige reiniging + polijsten) vanaf 329,90 €. Een toeslag kan gelden volgens de categorie en de staat van het voertuig." },
+    { q: "Hoelang duurt een reiniging of een volledige detailing?", a: "Dat hangt af van het pakket, het type voertuig en de staat ervan. Een eenvoudige reiniging gaat snel; een volledige detailing vraagt meer tijd. U krijgt een inschatting bij de reservatie." },
+    { q: "Moet ik mijn voertuig leegmaken vóór de afspraak?", a: "Ja, verwijder uw persoonlijke spullen vóór de interventie: zo kunnen wij elke zone efficiënt reinigen." },
+    { q: "Veranderen de prijzen volgens de staat van het voertuig?", a: "Een toeslag kan gelden voor sterk vervuilde voertuigen, dierenharen, sterke geuren, modder of zand. Het bedrag wordt bij de offerte bevestigd." },
+    { q: "Biedt KN Cleaning een dienst voor bedrijven en vloten in Brussel aan?", a: "Ja: bedrijfsvoertuigen, taxi's, VTC, bestelwagens, garages en wagenparken, met een tarief aangepast aan het volume en regelmatige reiniging op aanvraag." },
+    { q: "Wat kost carrosserie polijsten?", a: "Carrosserie polijsten start vanaf 179 €. Het vermindert krasjes, frist de lak op en geeft een spiegeleffect — ideaal vóór een verkoop." },
+    { q: "Hoe reserveer ik een autoreiniging in Brussel?", a: "Via het formulier op de site of rechtstreeks via WhatsApp op 0477 74 18 16. U ontvangt snel een bevestiging met een precieze offerte." },
   ],
 
   form: {

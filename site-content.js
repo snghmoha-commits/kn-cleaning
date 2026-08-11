@@ -76,5 +76,42 @@
     } catch (e) { console.error("refresh site_content", e); }
   }
 
-  window.KNContent = { KEY, readLocal, writeLocal, applyTo, publish, applyLocalNow, refreshFromCloud, deepMerge };
+  /* ---- Disponibilités : fusionne les jours bloqués manuellement (agenda.html)
+     et les jours automatiquement bloqués par une réservation confirmée
+     (dashboard) → c'est "availability.blocked" que le site public consulte. ---- */
+  async function publishAvailability(patch) {
+    const cur = readLocal() || {};
+    const avail = Object.assign({}, cur.availability, patch);
+    const manual = avail.blockedManual || [];
+    const auto = avail.blockedBookings || [];
+    avail.blocked = Array.from(new Set(manual.concat(auto))).sort();
+    const payload = Object.assign({}, cur, { availability: avail });
+    return publish(payload);
+  }
+
+  /* ---- CÔTÉ SITE PUBLIC : envoyer une demande de réservation ----
+     Insère directement une ligne "en attente" dans la table Supabase
+     "bookings" (le visiteur n'est pas connecté : seule la création d'une
+     demande "pending" / source "site" est autorisée, voir supabase-schema.sql).
+     N'interrompt jamais le parcours WhatsApp / e-mail existant : en cas
+     d'échec (Supabase désactivé, hors-ligne…), on échoue silencieusement. */
+  async function submitBookingRequest(fields) {
+    if (!(SB && SB.enabled && window.supabase)) return null;
+    try {
+      const c = window.supabase.createClient(SB.url, SB.key);
+      const row = {
+        id: (window.crypto && window.crypto.randomUUID) ? window.crypto.randomUUID() : ("bkg_" + Date.now().toString(36)),
+        date: fields.date || null,
+        time: fields.time || null,
+        status: "pending",
+        source: "site",
+        client_message: fields.message || "",
+      };
+      const { error } = await c.from("bookings").insert(row);
+      if (error) { console.error("submitBookingRequest", error.message); return null; }
+      return row;
+    } catch (e) { console.error("submitBookingRequest", e); return null; }
+  }
+
+  window.KNContent = { KEY, readLocal, writeLocal, applyTo, publish, applyLocalNow, refreshFromCloud, deepMerge, publishAvailability, submitBookingRequest };
 })();

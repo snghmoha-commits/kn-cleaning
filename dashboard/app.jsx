@@ -36,7 +36,7 @@ function parseDRoute() {
 }
 
 /* ---- Sidebar ---- */
-function DSidebar({ page, open, onClose }) {
+function DSidebar({ page, open, onClose, onLogout }) {
   useEffect(drawIcons);
   const go = (id) => (e) => { e.preventDefault(); onClose(); location.hash = "#/" + id; };
   return (
@@ -60,7 +60,7 @@ function DSidebar({ page, open, onClose }) {
           ))}
         </nav>
         <div className="dside-foot">
-          <button className="dside-logout"><DIcon name="log-out" /> Déconnexion</button>
+          <button className="dside-logout" onClick={onLogout}><DIcon name="log-out" /> Déconnexion</button>
         </div>
       </aside>
     </>
@@ -221,6 +221,38 @@ function PGeneric({ icon, title, intro, sub }) {
   return <div className="dpage dgap">{intro ? <p className="dpage-intro">{intro}</p> : null}<DPlaceholder icon={icon} title={title} sub={sub} /></div>;
 }
 
+/* Disponibilités : lecture des jours bloqués publiés sur le site — fusion
+   des congés définis dans agenda.html (manuels) et des dates automatiquement
+   bloquées par un rendez-vous confirmé (voir l'effet de synchro dans DashApp). */
+function PAvailability() {
+  useEffect(drawIcons);
+  const [avail, setAvail] = useState(() => (window.KNContent && window.KNContent.readLocal() && window.KNContent.readLocal().availability) || {});
+  useEffect(() => {
+    if (!window.KNRepo) return;
+    const refresh = () => setAvail((window.KNContent.readLocal() && window.KNContent.readLocal().availability) || {});
+    return window.KNRepo.onChange(refresh);
+  }, []);
+  const D = window.KNDate;
+  const fmt = (list) => (list && list.length ? list.slice().sort() : []);
+  const manual = fmt(avail.blockedManual);
+  const auto = fmt(avail.blockedBookings);
+  const Row = ({ d }) => <span className="dtask-chip" style={{ marginRight: 8, marginBottom: 8 }}><DIcon name="calendar-x" /> {D.fmtDateFr(d)}</span>;
+  return (
+    <div className="dpage dgap">
+      <p className="dpage-intro">Jours indisponibles publiés sur le site public — mis à jour automatiquement dès qu'un rendez-vous passe au statut Confirmé, En cours ou Terminé.</p>
+      <div className="dcard dcard-pad">
+        <div className="dsection-t" style={{ marginTop: 0 }}>Bloqués par des rendez-vous (automatique)</div>
+        {auto.length ? <div style={{ display: "flex", flexWrap: "wrap" }}>{auto.map((d) => <Row d={d} key={d} />)}</div> : <p className="t-muted" style={{ fontSize: 13 }}>Aucun pour l'instant — confirmez un rendez-vous pour le voir apparaître ici.</p>}
+      </div>
+      <div className="dcard dcard-pad">
+        <div className="dsection-t" style={{ marginTop: 0 }}>Congés & indisponibilités manuelles</div>
+        {manual.length ? <div style={{ display: "flex", flexWrap: "wrap" }}>{manual.map((d) => <Row d={d} key={d} />)}</div> : <p className="t-muted" style={{ fontSize: 13 }}>Aucun congé bloqué.</p>}
+        <a className="dbtn dbtn-ghost" href="../agenda.html" target="_blank" rel="noopener" style={{ marginTop: 10 }}><DIcon name="calendar-plus" /> Gérer les congés (agenda)</a>
+      </div>
+    </div>
+  );
+}
+
 const PAGES = {
   "": PDashboard,
   calendrier: () => { useEffect(drawIcons); return <div className="dpage dgap"><p className="dpage-intro">Vues calendrier des rendez-vous — cliquez un jour pour créer, un rendez-vous pour l'ouvrir.</p><DCalendar onEvent={(b) => window.__dOpenDetail && window.__dOpenDetail(b)} onNew={(i) => window.__dOpenNew && window.__dOpenNew(i)} /><DCalHost /></div>; },
@@ -243,7 +275,7 @@ const PAGES = {
       ["Polissage", "180 min", "179,00 €", <Badge tone="green">Actif</Badge>],
     ]} />,
   paiements: () => <PGeneric icon="wallet" title="Paiements" intro="Encaissements, acomptes et soldes." />,
-  disponibilites: () => <PGeneric icon="clock" title="Disponibilités" intro="Horaires d'ouverture et créneaux bloqués." />,
+  disponibilites: PAvailability,
   statistiques: () => <PGeneric icon="bar-chart-3" title="Statistiques" intro="Chiffre d'affaires, panier moyen et tendances." />,
   parametres: () => <PGeneric icon="settings" title="Paramètres" intro="Informations de l'entreprise et préférences." />,
 };
@@ -259,19 +291,79 @@ function DCalHost() {
 function DashApp() {
   const [route, setRoute] = useState(parseDRoute());
   const [open, setOpen] = useState(false);
+  const [boot, setBoot] = useState({ ready: false, authed: false });
+
+  // Démarrage : connexion Supabase (données + session) ou repli local (démo hors-ligne)
   useEffect(() => {
-    // Données locales (services + démo) au premier lancement
-    if (window.KNSeed) window.KNSeed.ensureSeeded();
+    let cancelled = false;
+    async function start() {
+      try {
+        if (window.KNSupa && window.KN_SUPABASE && window.KN_SUPABASE.enabled) {
+          await window.KNSupa.boot();
+        } else if (window.KNSeed) {
+          window.KNSeed.ensureSeeded();
+        }
+      } catch (e) {
+        console.error("Boot error", e);
+        if (window.KNSeed) window.KNSeed.ensureSeeded();
+      }
+      if (!cancelled) setBoot({ ready: true, authed: !!(window.KNAuth && window.KNAuth.isAuthed && window.KNAuth.isAuthed()) });
+    }
+    start();
+    return () => { cancelled = true; };
+  }, []);
+
+  // Synchro automatique des dates bloquées sur le site public : dès qu'un
+  // rendez-vous passe à un statut confirmé (validation manuelle par vous),
+  // sa date rejoint la liste des jours indisponibles publiée sur le site.
+  useEffect(() => {
+    if (!boot.ready || !boot.authed) return;
+    const BLOCKING = ["confirmed", "in_progress", "completed"];
+    const sync = () => {
+      if (!window.KNRepo || !window.KNContent) return;
+      const dates = Array.from(new Set(
+        window.KNRepo.booking.all().filter((b) => BLOCKING.includes(b.status)).map((b) => b.date).filter(Boolean)
+      )).sort();
+      const cur = window.KNContent.readLocal() || {};
+      const already = ((cur.availability && cur.availability.blockedBookings) || []).slice().sort();
+      if (JSON.stringify(already) !== JSON.stringify(dates)) window.KNContent.publishAvailability({ blockedBookings: dates });
+    };
+    sync();
+    return window.KNRepo.onChange(sync);
+  }, [boot.ready, boot.authed]);
+
+  useEffect(() => {
     const onHash = () => { setRoute(parseDRoute()); setOpen(false); window.scrollTo(0, 0); };
     if (!location.hash) location.hash = "#/";
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
   useEffect(drawIcons);
+
+  if (!boot.ready) {
+    return (
+      <div className="dlogin-wrap">
+        <div style={{ textAlign: "center", color: "var(--ink-400)" }}>
+          <img src="../assets/logo-kn.png" alt="KN Cleaning" style={{ height: 52, marginBottom: 14 }} />
+          <div>Chargement…</div>
+        </div>
+      </div>
+    );
+  }
+  if (!boot.authed) {
+    return <DLoginPage onSuccess={() => setBoot((b) => ({ ...b, authed: true }))} />;
+  }
+
+  const onLogout = () => {
+    const r = window.KNAuth.signOut();
+    setBoot((b) => ({ ...b, authed: false }));
+    if (r && r.catch) r.catch(() => {});
+  };
+
   const Page = PAGES[route.page] || PDashboard;
   return (
     <div className="dash-shell">
-      <DSidebar page={route.page} open={open} onClose={() => setOpen(false)} />
+      <DSidebar page={route.page} open={open} onClose={() => setOpen(false)} onLogout={onLogout} />
       <div className="dash-main">
         <DTopbar page={route.page} onBurger={() => setOpen(true)} />
         <div className="dash-content"><Page /></div>

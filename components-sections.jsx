@@ -25,7 +25,7 @@ function Business() {
 
           <div className="biz-visual reveal">
             {/* 👉 Image entreprise : assets/r-side.png */}
-            <img src="assets/r-side.png" alt="KN Cleaning" />
+            <img src="assets/r-side.png" alt="Nettoyage de véhicule d'entreprise et de flotte par KN Cleaning à Bruxelles" />
             <div className="biz-stat">
               <div className="bs"><div className="bs-n">{U.business.statFlex}</div><div className="bs-l">{U.business.statFlexLabel}</div></div>
               <div className="bs"><div className="bs-n">{U.business.statQuote}</div><div className="bs-l">{U.business.statQuoteLabel}</div></div>
@@ -141,7 +141,7 @@ function BeforeAfter() {
           {G.items.map((it, i) => (
             <article className="real-card reveal" key={i}>
               {/* 👉 Photo de réalisation (data.js → gallery.items) */}
-              <img src={it.img} alt={it.title} loading="lazy" />
+              <img src={it.img} alt={it.title + " — nettoyage automobile KN Cleaning à Bruxelles"} loading="lazy" />
               <div className="real-overlay">
                 <h3 className="real-title">{it.title}</h3>
                 <p className="real-desc">{it.text}</p>

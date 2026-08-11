@@ -100,9 +100,10 @@ body{margin:0;background:var(--mist);font-family:var(--font-body);color:var(--in
   var ymd=function(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());};
   var today=ymd(new Date());
 
-  // Jours bloqués déjà publiés
+  // Jours bloqués manuellement (congés…) déjà publiés — distincts des jours
+  // bloqués automatiquement par une réservation confirmée (dashboard)
   var published=(window.KNContent&&window.KNContent.readLocal())||{};
-  var blocked=(published.availability&&published.availability.blocked)||[];
+  var blocked=(published.availability&&published.availability.blockedManual)||[];
   var set=new Set(blocked);
 
   document.getElementById("dows").innerHTML=DOWS.map(function(d){return '<div class="dow">'+d+'</div>';}).join("");
@@ -140,9 +141,7 @@ body{margin:0;background:var(--mist);font-family:var(--font-body);color:var(--in
   };
   document.getElementById("publish").onclick=function(){
     var list=Array.from(set).sort();
-    var prev=(window.KNContent&&window.KNContent.readLocal())||{};
-    var payload=Object.assign({},prev,{availability:{blocked:list}});
-    window.KNContent.publish(payload);
+    window.KNContent.publishAvailability({blockedManual:list});
     document.getElementById("saved").classList.add("on");
     document.getElementById("status").textContent="Dernière publication : "+new Date().toLocaleString("fr-BE");
   };
