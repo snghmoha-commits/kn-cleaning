@@ -92,15 +92,15 @@ function DTopbar({ page, onBurger }) {
 }
 
 /* ---- Blocs réutilisables ---- */
-function DStat({ icon, tone, label, trend, up }) {
+function DStat({ icon, tone, value, label, sub }) {
   return (
     <div className="dstat">
       <div className="dstat-top">
         <span className={"dstat-ico " + (tone || "")}><DIcon name={icon} /></span>
-        {trend ? <span className={"dstat-trend " + (up ? "up" : "down")}><DIcon name={up ? "trending-up" : "trending-down"} /> {trend}</span> : null}
       </div>
-      <div className="dstat-val">—</div>
+      <div className="dstat-val">{value != null && value !== "" ? value : "—"}</div>
       <div className="dstat-label">{label}</div>
+      {sub ? <div className="dstat-sub">{sub}</div> : null}
     </div>
   );
 }
@@ -139,23 +139,37 @@ function Badge({ tone, children }) { return <span className={"dbadge db-" + tone
 /* ---- Pages ---- */
 function PDashboard() {
   useEffect(drawIcons);
-  const chart = [40, 62, 48, 75, 58, 90, 70, 82, 55, 68, 95, 78, 60, 88];
-  const max = Math.max(...chart);
+  const D = window.KNDate, R = window.KNRepo, C = window.KNCalc;
+  const stats = useRepoData(() => C.dashboard());
+  const revDays = useRepoData(() => C.revenueLastDays(14));
+  const [detail, setDetail] = useState(null);
+  const [modal, setModal] = useState(null);
+  const maxRev = Math.max(1, ...revDays.map((d) => d.total));
+
+  const custName = (id) => { const c = R.customer.byId(id); return c ? c.firstName + " " + c.lastName : "—"; };
+  const vehName = (id) => { const v = R.vehicle.byId(id); return v ? v.brand + " " + v.model : ""; };
+  const svcName = (id) => { const s = R.service.byId(id); return s ? s.nameFr : "—"; };
+  const recent = useRepoData(() => R.booking.all().slice().sort((a, b) => (b.date + (b.time || "")).localeCompare(a.date + (a.time || ""))).slice(0, 6));
+
   return (
     <div className="dpage dgap">
       <div className="dstat-grid">
-        <DStat icon="calendar-check" label="Rendez-vous aujourd'hui" trend="+12%" up />
-        <DStat icon="calendar-days" label="Cette semaine" trend="+8%" up />
-        <DStat icon="banknote" tone="green" label="Encaissé ce mois" trend="+23%" up />
-        <DStat icon="hourglass" tone="amber" label="Reste à recevoir" trend="-4%" up={false} />
+        <DStat icon="calendar-check" value={stats.todayCount} label="Rendez-vous aujourd'hui" />
+        <DStat icon="calendar-days" value={stats.weekCount} label="Cette semaine" />
+        <DStat icon="banknote" tone="green" value={D.euro(stats.revenueCashed)} label="Encaissé ce mois" />
+        <DStat icon="hourglass" tone="amber" value={D.euro(stats.outstanding)} label="Reste à recevoir" />
+        <DStat icon="bell-ring" tone="amber" value={stats.pendingCount} label="En attente de validation" />
       </div>
       <div className="dtwo">
         <div className="dcard dcard-hover">
-          <div className="dcard-head"><h3>Revenus · 14 jours</h3><span className="dseg"><button className="active">14 j</button><button>30 j</button><button>90 j</button></span></div>
+          <div className="dcard-head"><h3>Revenus encaissés · 14 jours</h3></div>
           <div className="dcard-pad">
             <div className="dchart">
-              {chart.map((v, i) => (
-                <div className="dchart-col" key={i}><div className="dchart-bar" style={{ height: (v / max * 100) + "%" }}></div><span className="dchart-x">{i + 1}</span></div>
+              {revDays.map((d) => (
+                <div className="dchart-col" key={d.date} title={D.fmtDateFr(d.date) + " · " + D.euro(d.total)}>
+                  <div className="dchart-bar" style={{ height: (d.total / maxRev * 100) + "%" }}></div>
+                  <span className="dchart-x">{d.date.slice(8)}</span>
+                </div>
               ))}
             </div>
           </div>
@@ -163,13 +177,13 @@ function PDashboard() {
         <div className="dcard dcard-hover">
           <div className="dcard-head"><h3>Prochains rendez-vous</h3><a className="dch-link" href="#/calendrier">Voir <DIcon name="arrow-right" /></a></div>
           <div className="dcard-pad" style={{ paddingTop: 6, paddingBottom: 6 }}>
-            {[["09:00", "Detailing complet", "SUV noir"], ["11:30", "Nettoyage intérieur", "Berline"], ["14:00", "Polissage", "Citadine"], ["16:30", "Pack complet", "Utilitaire"]].map((r, i) => (
-              <div className="drow" key={i}>
-                <span className="drow-time">{r[0]}</span>
-                <div className="drow-main"><div className="dr-t">{r[1]}</div><div className="dr-s">{r[2]}</div></div>
-                <Badge tone={i === 0 ? "blue" : "gray"}>{i === 0 ? "Confirmé" : "À venir"}</Badge>
+            {stats.upcoming.length ? stats.upcoming.slice(0, 4).map((b) => (
+              <div className="drow" key={b.id} style={{ cursor: "pointer" }} onClick={() => setDetail(b)}>
+                <span className="drow-time">{b.time}</span>
+                <div className="drow-main"><div className="dr-t">{custName(b.customerId)}</div><div className="dr-s">{svcName(b.serviceId)}{vehName(b.vehicleId) ? " · " + vehName(b.vehicleId) : ""}</div></div>
+                <DStatusBadge status={b.status} />
               </div>
-            ))}
+            )) : <DEmpty icon="calendar" text="Aucun rendez-vous à venir" />}
           </div>
         </div>
       </div>
@@ -179,22 +193,21 @@ function PDashboard() {
           <table className="dtable dcards-mob">
             <thead><tr><th>Client</th><th>Service</th><th>Date</th><th>Montant</th><th>Statut</th></tr></thead>
             <tbody>
-              {[["Yassine B.", "Detailing complet", "05 août", "119,90 €", ["green", "Payé"]],
-                ["Sarah L.", "Pack complet", "04 août", "119,90 €", ["blue", "Confirmé"]],
-                ["Mehdi K.", "Nettoyage intérieur", "03 août", "69,90 €", ["amber", "Acompte"]],
-                ["Nadia B.", "Polissage", "02 août", "179,00 €", ["gray", "En attente"]]].map((r, i) => (
-                <tr key={i}>
-                  <td data-label="Client"><div className="dcell-user"><Avatar name={r[0]} /><span className="t-strong">{r[0]}</span></div></td>
-                  <td data-label="Service">{r[1]}</td>
-                  <td data-label="Date" className="t-muted">{r[2]}</td>
-                  <td data-label="Montant" className="t-strong">{r[3]}</td>
-                  <td data-label="Statut"><Badge tone={r[4][0]}>{r[4][1]}</Badge></td>
+              {recent.length ? recent.map((b) => (
+                <tr key={b.id} style={{ cursor: "pointer" }} onClick={() => setDetail(b)}>
+                  <td data-label="Client"><div className="dcell-user"><Avatar name={custName(b.customerId)} /><span className="t-strong">{custName(b.customerId)}</span>{b.source === "site" ? <span className="dbadge db-blue" style={{ marginLeft: 6 }}><DIcon name="globe" /> Site</span> : null}</div></td>
+                  <td data-label="Service">{svcName(b.serviceId)}</td>
+                  <td data-label="Date" className="t-muted">{D.fmtDateFr(b.date)}</td>
+                  <td data-label="Montant" className="t-strong">{D.euro(b.price)}</td>
+                  <td data-label="Statut"><DStatusBadge status={b.status} /></td>
                 </tr>
-              ))}
+              )) : <tr><td colSpan="5"><DEmpty icon="clipboard-list" text="Aucun rendez-vous pour l'instant" /></td></tr>}
             </tbody>
           </table>
         </div>
       </div>
+      {detail ? <DBookingDetail booking={detail} onClose={() => setDetail(null)} onEdit={(b) => { setDetail(null); setModal({ initial: b }); }} /> : null}
+      {modal ? <DBookingModal initial={modal.initial} onClose={() => setModal(null)} /> : null}
     </div>
   );
 }
