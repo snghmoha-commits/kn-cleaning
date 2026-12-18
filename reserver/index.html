@@ -673,9 +673,13 @@ async function book(){const l=t=>{$('#ce').textContent=LG=='nl'?nl(t):t},c=U.c,f
  if(x.error=='pris'){c.t=null;U.av={};draw();avail();return toast('Ce créneau vient d’être pris. Choisissez-en un autre.')}
  if(x.error)return l({limite:'Trop de réservations pour le moment. Contactez-nous sur WhatsApp.',champs:'Vérifiez vos coordonnées : un champ est incomplet.'}[x.error]||'La réservation en ligne est fermée pour le moment. Contactez-nous sur WhatsApp.');
  U.av={};U.c={ok:{svc:x.svc,car:f.car.trim(),addr:f.ad.trim(),date:x.day,start:x.start,dur:x.dur,price:x.price,from:x.from}};draw(1)}
-async function avail(){const c=U.c;if(!c?.svc)return;const m=c.mo||TODAY,k=c.svc+m.slice(0,7);if(U.av[k])return;const d=pd(m),a=yd(new Date(d.getFullYear(),d.getMonth(),1)),b=yd(new Date(d.getFullYear(),d.getMonth()+1,0));
- const{data,error}=await SB.rpc('kn_slots',{p_service:c.svc,p_from:a<TODAY?TODAY:a,p_to:b});if(error){console.error(error);U.st='err';return draw()}const o={};for(const x of data)(o[x.day]??=[]).push(x.start_min);U.av[k]=o;draw()}
-function draw(top){tick();const A=$('#app');if(U.tab=='reserver'){A.style.paddingLeft=0;A.style.height='';const fo=document.activeElement?.id;A.innerHTML=client();tl(A);if(top)scrollTo(0,0);return}if(!S.auth){A.style.paddingLeft=0;A.style.height='100%';A.innerHTML=login();tl(A);return}A.style.paddingLeft=A.style.height='';
+/* Actualisation automatique : les créneaux pris ou bloqués disparaissent sans recharger la page */
+const fresh=async()=>{const c=U.c;if(document.hidden||!['ok','off'].includes(U.st)||c?.ok||U.fr)return;U.fr=1;try{const{data,error}=await SB.rpc('kn_public');if(error)throw error;const st=data.online?'ok':'off',b=JSON.stringify([U.st,S.svcs,U.av]);S.svcs=data.services;U.st=st;
+ if(st=='ok'&&c?.svc){const old=U.av;U.av={};await avail(1);if(c.t!=null&&!(U.av[c.svc+c.day.slice(0,7)]?.[c.day]||[]).includes(c.t)&&U.av[c.svc+c.day.slice(0,7)]){c.t=null;toast('Ce créneau vient d’être pris. Choisissez-en un autre.')}for(const k in old)if(k.startsWith(c.svc)&&!(k in U.av)&&k.slice(String(c.svc).length)==c.day?.slice(0,7))U.av[k]=old[k]}
+ if(JSON.stringify([U.st,S.svcs,U.av])!=b)draw()}catch(e){console.error(e)}U.fr=0};
+async function avail(quiet){const c=U.c;if(!c?.svc)return;const m=c.mo||TODAY,k=c.svc+m.slice(0,7);if(U.av[k])return;const d=pd(m),a=yd(new Date(d.getFullYear(),d.getMonth(),1)),b=yd(new Date(d.getFullYear(),d.getMonth()+1,0));
+ const{data,error}=await SB.rpc('kn_slots',{p_service:c.svc,p_from:a<TODAY?TODAY:a,p_to:b});if(error){console.error(error);if(quiet)throw error;U.st='err';return draw()}const o={};for(const x of data)(o[x.day]??=[]).push(x.start_min);U.av[k]=o;if(!quiet)draw()}
+function draw(top){tick();const A=$('#app');if(U.tab=='reserver'){A.style.paddingLeft=0;A.style.height='';const fo=document.activeElement?.id;const z=document.activeElement,q=z?.selectionStart;A.innerHTML=client();tl(A);if(fo){const n=document.getElementById(fo);n?.focus({preventScroll:true});try{n?.setSelectionRange(q,q)}catch{}}if(top)scrollTo(0,0);return}if(!S.auth){A.style.paddingLeft=0;A.style.height='100%';A.innerHTML=login();tl(A);return}A.style.paddingLeft=A.style.height='';
  const fo=document.activeElement?.id;A.innerHTML=`<main id="in" class="${U.tab=='jour'?'dock':''}">${V[U.tab]()}</main><nav id="nav" aria-label="Navigation principale">${logo}${NAV.map(([k,n,i])=>`<button data-do="tab" data-x="${k}" ${U.tab==k?'aria-current="page"':''}>${ic(i)}${n}</button>`).join('')}<span class="who">${S.online?'Réservation en ligne ouverte':'Réservation en ligne fermée'}</span></nav>`;tl(A);if(fo)document.getElementById(fo)?.focus({preventScroll:true});if(top)scrollTo(0,0)}
 
 /* ---------- Feuilles ---------- */
@@ -811,5 +815,6 @@ const boot=async()=>{try{lang(localStorage.getItem('kn-gerant-lang')||((navigato
  SB.auth.onAuthStateChange(ev=>{if(ev=='PASSWORD_RECOVERY'){rec=true;if(S.auth)S.auth=false;U.log='new';draw()}});
  const{data:{session}}=await SB.auth.getSession();if(rec){U.log='new';return draw()}if(session){const t=await enter();if(t){draw();$('#le').textContent=LG=='nl'?nl(t):t}}else draw()};
 if(KN_PAGE=='gerant'){addEventListener('visibilitychange',pull);addEventListener('focus',pull);setInterval(pull,30000);addEventListener('beforeunload',e=>{if(busyN)e.preventDefault()})}
+if(KN_PAGE=='reserver'){setInterval(fresh,20000);addEventListener('focus',fresh);addEventListener('visibilitychange',fresh)}
 boot();
 }</script></body></html>
