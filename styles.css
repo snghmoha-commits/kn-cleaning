@@ -494,6 +494,29 @@ p { margin: 0; }
 .vs-price { font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--text-md); color: var(--brand); }
 
 /* ------------------------------------------------------ KN CLEANING EN ACTION */
+/* Vidéos avant / après en vedette */
+.fv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); margin-bottom: var(--space-5); }
+.fv-card {
+  display: grid; grid-template-columns: minmax(0, 46%) minmax(0, 1fr); align-items: center;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-xl); overflow: hidden;
+}
+.fv-shell { position: relative; align-self: stretch; width: 100%; aspect-ratio: 9 / 16; background: #05080f; }
+.fv-play { position: absolute; inset: 0; z-index: 2; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+.fv-play:hover .video-play { transform: scale(1.08); background: var(--brand); border-color: var(--brand); }
+.fv-play:focus-visible { outline: 3px solid var(--sky); outline-offset: -3px; }
+.fv-play .video-play { background: rgba(7,11,20,0.62); }
+.fv-tag {
+  position: absolute; left: 12px; padding: 5px 11px; border-radius: var(--radius-pill);
+  font-size: var(--text-xs); font-weight: var(--weight-bold); color: #fff; background: rgba(7,11,20,0.78);
+}
+.fv-before { top: 12px; }
+.fv-after { top: calc(50% + 12px); background: var(--brand); }
+.fv-body { padding: var(--space-6); }
+.fv-title { margin: var(--space-3) 0 0; font-family: var(--font-display); font-weight: var(--weight-bold); font-size: var(--text-xl); line-height: 1.15; color: #fff; }
+.fv-text { margin: var(--space-3) 0 var(--space-6); font-size: var(--text-base); line-height: 1.55; color: rgba(234,241,251,0.78); }
+.fv-body .btn { padding: 13px 20px; font-size: var(--text-sm); }
+
 .videos-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -608,6 +631,10 @@ p { margin: 0; }
 .cal-setup h3 { font-family: var(--font-display); font-size: var(--text-xl); color: var(--ink-900); }
 .cal-setup p { font-size: var(--text-base); color: var(--fg-muted); max-width: 420px; margin: var(--space-3) auto 0; line-height: var(--leading-relaxed); }
 .cal-setup-actions { display: flex; justify-content: center; margin-top: var(--space-6); }
+/* Accès à la réservation en ligne (visible quand elle est ouverte) */
+.book-online { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); background: var(--ink-900); color: #fff; border-radius: var(--radius-lg); padding: var(--space-5); margin-bottom: var(--space-6); }
+.book-online strong { display: block; font-family: var(--font-display); font-size: var(--text-lg); line-height: 1.2; }
+.book-online span { display: block; margin-top: 4px; font-size: var(--text-sm); color: rgba(234,241,251,0.8); }
 .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); }
 .field { display: flex; flex-direction: column; gap: 7px; }
 .field.full { grid-column: 1 / -1; }
@@ -765,6 +792,7 @@ p { margin: 0; }
   .why-grid { grid-template-columns: repeat(2, 1fr); }
   .trust-row { grid-template-columns: repeat(2, 1fr); gap: var(--space-5); }
   .real-grid { grid-template-columns: repeat(2, 1fr); }
+  .fv-grid { grid-template-columns: minmax(0, 560px); justify-content: center; }
   .videos-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: var(--space-8); }
   .footer-brand { grid-column: 1 / -1; }
@@ -792,6 +820,13 @@ p { margin: 0; }
   .biz-items { grid-template-columns: 1fr; }
   .real-grid { grid-template-columns: 1fr; }
   .videos-grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
+  .fv-grid { gap: var(--space-4); margin-bottom: var(--space-4); }
+  .fv-body { padding: var(--space-4); }
+  .fv-title { font-size: var(--text-lg); margin-top: var(--space-2); }
+  .fv-text { font-size: var(--text-sm); line-height: 1.45; margin: var(--space-2) 0 var(--space-4); }
+  .fv-body .btn { width: 100%; padding: 12px 10px; line-height: 1.2; white-space: normal; }
+  .fv-play .video-play { width: 50px; height: 50px; }
+  .fv-tag { left: 8px; padding: 4px 9px; }
   .video-label { font-size: var(--text-sm); }
   .polish-points { grid-template-columns: 1fr; }
   .wa-float .wa-label { display: none; }

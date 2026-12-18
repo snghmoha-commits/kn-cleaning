@@ -289,10 +289,18 @@ window.KN_FR = {
   },
 
   /* ------------------------------------------------------------------- VIDÉOS */
-  // Section "KN Cleaning en action" — 4 vidéos d'intervention.
+  // Section "KN Cleaning en action" — 2 vidéos avant / après en vedette + 4 vidéos d'intervention.
   // 👉 Remplacez "src" par vos propres vidéos et adaptez les libellés.
   videos: {
     subtitle: "Découvrez nos interventions réelles et la qualité de finition apportée à chaque véhicule.",
+    // Vidéos avant / après (grandes cartes). "poster" = image affichée avant la lecture.
+    // "service" = position du service présélectionné dans le formulaire (form.serviceTypes, à partir de 0).
+    featured: [
+      { src: "assets/avant-apres-suv.mp4", poster: "assets/avant-apres-suv.jpg", service: 1,
+        title: "Intérieur SUV", text: "Tapis, coffre, console et sièges en cuir : le même habitacle, avant et après notre passage." },
+      { src: "assets/avant-apres-utilitaire.mp4", poster: "assets/avant-apres-utilitaire.jpg", service: 1,
+        title: "Cabine d'utilitaire", text: "Marchepied, sièges, tableau de bord et portières d'une camionnette de travail, remis au propre." },
+    ],
     items: [
       { src: "assets/video-1.mp4", label: "En intervention" },
       { src: "assets/video-2.mp4", label: "Finition premium" },
@@ -384,11 +392,12 @@ window.KN_FR = {
     business: { eyebrow: "Professionnels & flottes", statFlex: "Flexible", statFlexLabel: "Nettoyage régulier sur demande", statQuote: "Sur devis", statQuoteLabel: "Tarif adapté au volume" },
     why: { eyebrow: "Nos engagements", title: "Pourquoi choisir KN Cleaning ?" },
     gallery: { eyebrow: "Nos réalisations", title: "Nos réalisations", cta: "Demander à voir nos réalisations", ctaResult: "Demander un résultat comme celui-ci", noteResult: "Je souhaite un résultat comme vos réalisations." },
-    videos: { eyebrow: "En vidéo", title: "KN Cleaning en action" },
+    videos: { eyebrow: "En vidéo", title: "KN Cleaning en action", before: "Avant", after: "Après", play: "Lire la vidéo", cta: "Réserver ce nettoyage", note: "Je souhaite un résultat comme dans la vidéo" },
     about: { eyebrow: "À propos", title: "Un vrai soin pour votre véhicule" },
     reviews: { eyebrow: "Avis clients", title: "Ils nous font confiance", lead: "Des clients satisfaits, un résultat propre et professionnel à chaque passage." },
     faq: { eyebrow: "Questions fréquentes", title: "Tout ce qu'il faut savoir" },
     booking: {
+      onlineTitle: "Choisissez votre créneau en ligne", onlineText: "Voyez les heures libres et réservez en une minute.", onlineCta: "Voir les créneaux libres",
       eyebrow: "Réservation", title: "Réservez votre nettoyage",
       lead: "Remplissez le formulaire : envoyez votre demande directement via WhatsApp ou par e-mail. C'est rapide, et sans engagement.",
       points: [

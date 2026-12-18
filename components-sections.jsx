@@ -103,10 +103,68 @@ function VideoCard({ item }) {
   );
 }
 
-/* Section dédiée — KN Cleaning en action (4 vidéos) */
+/* Carte vedette — vidéo avant / après + texte et réservation */
+function FeaturedVideo({ item }) {
+  const U = window.KN.ui.videos;
+  const ref = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const [started, setStarted] = useState(false);
+
+  const play = () => {
+    const v = ref.current; if (!v) return;
+    document.querySelectorAll("video.kn-video").forEach((o) => { if (o !== v) o.pause(); });
+    const p = v.play();
+    if (p && p.catch) p.catch(() => {});
+  };
+  // À la fin : retour à l'image avant / après
+  const reset = () => { setPlaying(false); setStarted(false); if (ref.current) ref.current.load(); };
+
+  return (
+    <article className="fv-card reveal">
+      <div className="fv-shell">
+        {/* 👉 Vidéo avant / après (data.js → videos.featured) */}
+        <video
+          ref={ref}
+          className="kn-video"
+          src={item.src}
+          poster={item.poster}
+          playsInline
+          preload="none"
+          controls={playing}
+          aria-label={item.title}
+          onPlay={() => { setPlaying(true); setStarted(true); }}
+          onPause={() => setPlaying(false)}
+          onEnded={reset}
+        ></video>
+        {!playing ? (
+          <button type="button" className="fv-play" onClick={play} aria-label={U.play + " : " + item.title}>
+            {!started ? <span className="fv-tag fv-before">{U.before}</span> : null}
+            {!started ? <span className="fv-tag fv-after">{U.after}</span> : null}
+            <span className="video-play">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" /></svg>
+            </span>
+          </button>
+        ) : null}
+      </div>
+      <div className="fv-body">
+        <span className="eyebrow on-dark">{U.before} / {U.after}</span>
+        <h3 className="fv-title">{item.title}</h3>
+        <p className="fv-text">{item.text}</p>
+        <button type="button" className="btn btn-primary" onClick={() => window.prefillBooking({ service: serviceName(item.service), note: U.note + " : " + item.title })}>
+          {U.cta}
+        </button>
+      </div>
+    </article>
+  );
+}
+
+/* Section dédiée — KN Cleaning en action (2 avant / après + 4 vidéos) */
 function Videos() {
   const V = window.KN.videos;
   const U = window.KN.ui;
+  // Les traductions ne contiennent que les textes : fichiers vidéo repris de data.js (FR)
+  const F = window.KN_FR.videos;
+  const withFiles = (list, base) => (list || []).map((it, i) => Object.assign({}, (base || [])[i], it));
   return (
     <section className="section section--dark" id="videos">
       <div className="container">
@@ -116,8 +174,12 @@ function Videos() {
           <p className="lead" style={{ color: "rgba(234,241,251,0.74)" }}>{V.subtitle}</p>
         </div>
 
+        <div className="fv-grid">
+          {withFiles(V.featured, F.featured).map((it, i) => <FeaturedVideo key={i} item={it} />)}
+        </div>
+
         <div className="videos-grid">
-          {V.items.map((it, i) => <VideoCard key={i} item={it} />)}
+          {withFiles(V.items, F.items).map((it, i) => <VideoCard key={i} item={it} />)}
         </div>
       </div>
     </section>
