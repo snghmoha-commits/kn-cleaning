@@ -216,6 +216,10 @@ window.KN_NL = {
 
   videos: {
     subtitle: "Ontdek onze echte interventies en de kwaliteit van afwerking bij elk voertuig.",
+    featured: [
+      { title: "Interieur SUV", text: "Matten, koffer, console en lederen zetels: hetzelfde interieur, voor en na onze beurt." },
+      { title: "Cabine bestelwagen", text: "Instap, zetels, dashboard en deuren van een werkbestelwagen, weer helemaal proper." },
+    ],
     items: [
       { label: "Aan het werk" },
       { label: "Premium-afwerking" },
@@ -283,11 +287,12 @@ window.KN_NL = {
     business: { eyebrow: "Professionals & vloten", statFlex: "Flexibel", statFlexLabel: "Regelmatige reiniging op aanvraag", statQuote: "Op offerte", statQuoteLabel: "Tarief aangepast aan volume" },
     why: { eyebrow: "Onze engagementen", title: "Waarom kiezen voor KN Cleaning?" },
     gallery: { eyebrow: "Onze realisaties", title: "Onze realisaties", cta: "Vraag om onze realisaties te zien", ctaResult: "Vraag een resultaat zoals dit", noteResult: "Ik wil een resultaat zoals jullie realisaties." },
-    videos: { eyebrow: "In video", title: "KN Cleaning in actie" },
+    videos: { eyebrow: "In video", title: "KN Cleaning in actie", before: "Voor", after: "Na", play: "Video afspelen", cta: "Reiniging reserveren", note: "Ik wil een resultaat zoals in de video" },
     about: { eyebrow: "Over ons", title: "Echte zorg voor uw voertuig" },
     reviews: { eyebrow: "Klantenreviews", title: "Zij vertrouwen ons", lead: "Tevreden klanten, een proper en professioneel resultaat bij elke beurt." },
     faq: { eyebrow: "Veelgestelde vragen", title: "Alles wat u moet weten" },
     booking: {
+      onlineTitle: "Kies online uw tijdstip", onlineText: "Bekijk de vrije uren en boek in één minuut.", onlineCta: "Vrije tijden bekijken",
       eyebrow: "Reservatie", title: "Reserveer uw reiniging",
       lead: "Vul het formulier in: stuur uw aanvraag rechtstreeks via WhatsApp of per e-mail. Snel en vrijblijvend.",
       points: [

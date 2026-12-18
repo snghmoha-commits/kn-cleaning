@@ -27,6 +27,17 @@ function Booking() {
     return () => window.KNbus.removeEventListener("prefill", handler);
   }, []);
 
+  // Réservation en ligne : le bouton apparaît seulement quand le gérant l'a ouverte (Réglages de /gerant/)
+  const [online, setOnline] = useState(false);
+  useEffect(() => {
+    const SB = window.KN_SUPABASE;
+    if (!SB || !SB.enabled || !window.supabase) return;
+    let alive = true;
+    window.supabase.createClient(SB.url, SB.key, { auth: { persistSession: false } }).rpc("kn_public")
+      .then(({ data }) => { if (alive && data && data.online) setOnline(true); }, () => {});
+    return () => { alive = false; };
+  }, []);
+
   const set = (k) => (e) => setForm((p) => ({ ...p, [k]: e.target.value }));
 
   // Jours bloqués publiés depuis l'agenda (agenda.html)
@@ -127,6 +138,15 @@ function Booking() {
           </div>
 
           <div className="book-card reveal">
+            {online ? (
+              <div className="book-online">
+                <div>
+                  <strong>{U.onlineTitle}</strong>
+                  <span>{U.onlineText}</span>
+                </div>
+                <a className="btn btn-primary" href="reserver/">{U.onlineCta}</a>
+              </div>
+            ) : null}
             {prefillMsg ? (
               <div className="form-summary"><Icon name="check-circle" /> {prefillMsg}</div>
             ) : null}

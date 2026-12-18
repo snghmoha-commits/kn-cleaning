@@ -5,6 +5,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /gerant/
 Disallow: /dashboard/
 Disallow: /agenda.html
 
@@ -13,46 +14,55 @@ Disallow: /agenda.html
 User-agent: GPTBot
 Allow: /
 Disallow: /admin/
+Disallow: /gerant/
 Disallow: /dashboard/
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /admin/
+Disallow: /gerant/
 Disallow: /dashboard/
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /admin/
+Disallow: /gerant/
 Disallow: /dashboard/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /admin/
+Disallow: /gerant/
 Disallow: /dashboard/
 
 User-agent: Perplexity-User
 Allow: /
 Disallow: /admin/
+Disallow: /gerant/
 Disallow: /dashboard/
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /admin/
+Disallow: /gerant/
 Disallow: /dashboard/
 
 User-agent: Claude-User
 Allow: /
 Disallow: /admin/
+Disallow: /gerant/
 Disallow: /dashboard/
 
 User-agent: anthropic-ai
 Allow: /
 Disallow: /admin/
+Disallow: /gerant/
 Disallow: /dashboard/
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /admin/
+Disallow: /gerant/
 Disallow: /dashboard/
 
 Sitemap: https://kncleaning.com/sitemap.xml
