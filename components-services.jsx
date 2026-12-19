@@ -4,7 +4,7 @@
 
 /* Index du service pré-sélectionné dans le formulaire (selon window.KN.form.serviceTypes) */
 const SERVICE_IDX = { exterieur: 0, interieur: 1, polissage: 2, detailing: 4 };
-const PACK_IDX = { interieur: 3, complet: 4, premium: 5, golden: 7 };
+const PACK_IDX = { interieur: 3, complet: 4 };
 function serviceName(idx) { const a = window.KN.form.serviceTypes; return a[idx] || a[a.length - 1]; }
 
 function Services() {

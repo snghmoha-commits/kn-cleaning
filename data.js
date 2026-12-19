@@ -120,7 +120,7 @@ window.KN_FR = {
         "Finition premium durable",
         "Idéal avant une vente",
       ],
-      cta: "Demander un devis polissage",
+      cta: "Demander un devis",
     },
   ],
 
@@ -141,7 +141,7 @@ window.KN_FR = {
     before: "assets/polish-before.png",
     after: "assets/polish-after.png",
     // 👉 Tarif polissage (modifiable)
-    price: "À partir de 179 €",
+    price: "Prix sur demande",
   },
 
   /* ------------------------------------------------------------------ OPTIONS */
@@ -185,40 +185,6 @@ window.KN_FR = {
         "Finition brillante",
       ],
       cta: "Réserver ce pack",
-    },
-    {
-      id: "premium",
-      name: "Pack Premium Detail",
-      tag: "Le plus complet",
-      desc: "Notre service signature, pour un résultat haut de gamme.",
-      price: "149,90 €",
-      items: [
-        "Intérieur approfondi",
-        "Extérieur approfondi",
-        "Soin des détails",
-        "Protection des surfaces",
-        "Finition showroom",
-        "Zones difficiles traitées",
-      ],
-      cta: "Demander un devis",
-      featured: true,
-    },
-    {
-      id: "golden",
-      name: "Pack Golden",
-      tag: "Le summum KN Cleaning",
-      desc: "L'expérience ultime : nettoyage complet et polissage carrosserie réunis.",
-      price: "329,90 €",
-      items: [
-        "Full Pack complet (intérieur + extérieur)",
-        "Polissage carrosserie",
-        "Correction des micro-rayures",
-        "Effet miroir & finition showroom",
-        "Protection des surfaces",
-        "Résultat premium durable",
-      ],
-      cta: "Réserver ce pack",
-      gold: true,
     },
   ],
 
@@ -327,12 +293,12 @@ window.KN_FR = {
   //    Si vous modifiez ce contenu, pensez à mettre à jour le JSON-LD FAQPage dans index.html pour qu'il reste identique.
   faq: [
     { q: "KN Cleaning se déplace-t-il à domicile à Bruxelles ?", a: "Oui. KN Cleaning est un service de nettoyage automobile mobile : nous intervenons directement chez vous ou sur votre lieu de travail, à Bruxelles et dans sa périphérie, avec tout le matériel professionnel embarqué." },
-    { q: "Combien coûte un nettoyage de voiture à Bruxelles ?", a: "Le Pack Intérieur démarre à 69,90 €, le Pack Complet (intérieur + extérieur) à 119,90 €, le Pack Premium Detail à 149,90 € et le Pack Golden (nettoyage complet + polissage) à 329,90 €. Un supplément peut s'appliquer selon la catégorie et l'état du véhicule." },
+    { q: "Combien coûte un nettoyage de voiture à Bruxelles ?", a: "Le Pack Intérieur démarre à 69,90 € et le Pack Complet (intérieur + extérieur) à 119,90 €. Le polissage carrosserie se fait sur devis. Un supplément peut s'appliquer selon la catégorie et l'état du véhicule." },
     { q: "Combien de temps dure un nettoyage ou un detailing complet ?", a: "Cela dépend du pack, du type de véhicule et de son état. Un nettoyage simple est rapide ; un detailing complet demande davantage de temps. Une estimation est donnée à la réservation." },
     { q: "Dois-je vider mon véhicule avant le rendez-vous ?", a: "Oui, retirez vos objets personnels avant l'intervention : cela permet de nettoyer chaque zone efficacement." },
     { q: "Les prix changent-ils selon l'état du véhicule ?", a: "Un supplément peut s'appliquer pour les véhicules très sales, les poils d'animaux, les odeurs fortes, la boue ou le sable. Le montant est confirmé lors du devis." },
     { q: "KN Cleaning propose-t-il un service pour les entreprises et flottes à Bruxelles ?", a: "Oui : véhicules de société, taxis, VTC, camionnettes, garages et flottes automobiles, avec un tarif adapté au volume et un nettoyage régulier possible sur demande." },
-    { q: "Quel est le prix d'un polissage de carrosserie ?", a: "Le polissage carrosserie démarre à 179 €. Il réduit les micro-rayures, ravive la peinture et donne un effet miroir, idéal avant une vente." },
+    { q: "Quel est le prix d'un polissage de carrosserie ?", a: "Le prix est donné sur demande : contactez KN Cleaning pour un devis. Le polissage réduit les micro-rayures, ravive la peinture et donne un effet miroir, idéal avant une vente." },
     { q: "Comment réserver un nettoyage de voiture à Bruxelles ?", a: "Via le formulaire du site ou directement sur WhatsApp au 0477 74 18 16. Une confirmation et un devis précis sont envoyés rapidement." },
   ],
 
@@ -353,7 +319,7 @@ window.KN_FR = {
   /* ------------------------------------------------ FORMULAIRE DE RÉSERVATION */
   form: {
     vehicleTypes: ["Citadine", "Berline", "SUV", "Utilitaire", "Voiture de luxe", "Autre"],
-    serviceTypes: ["Nettoyage extérieur", "Nettoyage intérieur", "Polissage carrosserie", "Pack Intérieur", "Pack Complet", "Pack Premium Detail", "Service entreprise", "Autre demande"],
+    serviceTypes: ["Nettoyage extérieur", "Nettoyage intérieur", "Polissage carrosserie", "Pack Intérieur", "Pack Complet", "Service entreprise", "Autre demande"],
     conditions: ["Normal", "Sale", "Très sale", "Poils d'animaux", "Odeurs", "Sable / boue / chantier"],
     extras: ["Shampoing sièges", "Shampoing tapis", "Nettoyage cuir"],
   },
@@ -388,7 +354,7 @@ window.KN_FR = {
       lead: "Des formules claires pour chaque besoin. Choisissez votre pack et réservez en quelques secondes — un devis précis vous est confirmé avant l'intervention.",
       flagFeatured: "Le plus complet", flagGold: "Édition Golden",
     },
-    polish: { quoteLabel: "Polissage carrosserie", cta1: "Demander un devis polissage", cta2: "Réserver via WhatsApp", hint: "Faites glisser pour comparer avant / après", before: "Avant", after: "Après", noteQuote: "Demande de devis : Polissage carrosserie." },
+    polish: { quoteLabel: "Polissage carrosserie", cta1: "Demander un devis", cta2: "Réserver via WhatsApp", hint: "Faites glisser pour comparer avant / après", before: "Avant", after: "Après", noteQuote: "Demande de devis : Polissage carrosserie." },
     business: { eyebrow: "Professionnels & flottes", statFlex: "Flexible", statFlexLabel: "Nettoyage régulier sur demande", statQuote: "Sur devis", statQuoteLabel: "Tarif adapté au volume" },
     why: { eyebrow: "Nos engagements", title: "Pourquoi choisir KN Cleaning ?" },
     gallery: { eyebrow: "Nos réalisations", title: "Nos réalisations", cta: "Demander à voir nos réalisations", ctaResult: "Demander un résultat comme celui-ci", noteResult: "Je souhaite un résultat comme vos réalisations." },
@@ -397,7 +363,7 @@ window.KN_FR = {
     reviews: { eyebrow: "Avis clients", title: "Ils nous font confiance", lead: "Des clients satisfaits, un résultat propre et professionnel à chaque passage." },
     faq: { eyebrow: "Questions fréquentes", title: "Tout ce qu'il faut savoir" },
     booking: {
-      onlineTitle: "Choisissez votre créneau en ligne", onlineText: "Voyez les heures libres et réservez en une minute.", onlineCta: "Voir les créneaux libres",
+      onlineTitle: "Choisissez votre créneau en ligne", onlineText: "Voyez les heures libres et envoyez votre demande. Nous la confirmons ensuite.", onlineCta: "Voir les créneaux libres",
       eyebrow: "Réservation", title: "Réservez votre nettoyage",
       lead: "Remplissez le formulaire : envoyez votre demande directement via WhatsApp ou par e-mail. C'est rapide, et sans engagement.",
       points: [

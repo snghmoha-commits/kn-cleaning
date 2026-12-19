@@ -72,7 +72,7 @@ window.KN_NL = {
         "Duurzame premium-afwerking",
         "Ideaal vóór verkoop",
       ],
-      cta: "Offerte polijsten aanvragen",
+      cta: "Offerte aanvragen",
     },
   ],
 
@@ -87,7 +87,7 @@ window.KN_NL = {
       { t: "Premium-afwerking" },
       { t: "Zichtbaar resultaat voor / na" },
     ],
-    price: "Vanaf 179 €",
+    price: "Prijs op aanvraag",
   },
 
   options: [
@@ -122,34 +122,6 @@ window.KN_NL = {
         "Shampoo zetels & matten inbegrepen",
         "Geurbehandeling inbegrepen",
         "Glansafwerking",
-      ],
-      cta: "Dit pakket reserveren",
-    },
-    {
-      name: "Premium Detail Pakket",
-      tag: "Het meest volledige",
-      desc: "Onze kenmerkende service, voor een hoogwaardig resultaat.",
-      items: [
-        "Grondig interieur",
-        "Grondig exterieur",
-        "Detailverzorging",
-        "Oppervlaktebescherming",
-        "Showroom-afwerking",
-        "Moeilijke zones behandeld",
-      ],
-      cta: "Offerte aanvragen",
-    },
-    {
-      name: "Golden Pakket",
-      tag: "Het summum van KN Cleaning",
-      desc: "De ultieme ervaring: volledige reiniging en carrosserie polijsten samen.",
-      items: [
-        "Volledig pakket (interieur + exterieur)",
-        "Carrosserie polijsten",
-        "Correctie van krasjes",
-        "Spiegeleffect & showroom-afwerking",
-        "Oppervlaktebescherming",
-        "Duurzaam premium-resultaat",
       ],
       cta: "Dit pakket reserveren",
     },
@@ -241,18 +213,18 @@ window.KN_NL = {
 
   faq: [
     { q: "Komt KN Cleaning aan huis in Brussel?", a: "Ja. KN Cleaning is een mobiele autoreinigingsdienst: wij komen rechtstreeks naar u thuis of naar uw werkplek, in Brussel en omstreken, met alle professionele uitrusting aan boord." },
-    { q: "Hoeveel kost een autoreiniging in Brussel?", a: "Het Interieur Pakket start vanaf 69,90 €, het Volledig Pakket (interieur + exterieur) vanaf 119,90 €, het Premium Detail Pakket vanaf 149,90 € en het Golden Pakket (volledige reiniging + polijsten) vanaf 329,90 €. Een toeslag kan gelden volgens de categorie en de staat van het voertuig." },
+    { q: "Hoeveel kost een autoreiniging in Brussel?", a: "Het Interieur Pakket start vanaf 69,90 €, het Volledig Pakket (interieur + exterieur) vanaf 119,90 €. Carrosserie polijsten gebeurt op offerte. Een toeslag kan gelden volgens de categorie en de staat van het voertuig." },
     { q: "Hoelang duurt een reiniging of een volledige detailing?", a: "Dat hangt af van het pakket, het type voertuig en de staat ervan. Een eenvoudige reiniging gaat snel; een volledige detailing vraagt meer tijd. U krijgt een inschatting bij de reservatie." },
     { q: "Moet ik mijn voertuig leegmaken vóór de afspraak?", a: "Ja, verwijder uw persoonlijke spullen vóór de interventie: zo kunnen wij elke zone efficiënt reinigen." },
     { q: "Veranderen de prijzen volgens de staat van het voertuig?", a: "Een toeslag kan gelden voor sterk vervuilde voertuigen, dierenharen, sterke geuren, modder of zand. Het bedrag wordt bij de offerte bevestigd." },
     { q: "Biedt KN Cleaning een dienst voor bedrijven en vloten in Brussel aan?", a: "Ja: bedrijfsvoertuigen, taxi's, VTC, bestelwagens, garages en wagenparken, met een tarief aangepast aan het volume en regelmatige reiniging op aanvraag." },
-    { q: "Wat kost carrosserie polijsten?", a: "Carrosserie polijsten start vanaf 179 €. Het vermindert krasjes, frist de lak op en geeft een spiegeleffect — ideaal vóór een verkoop." },
+    { q: "Wat kost carrosserie polijsten?", a: "De prijs krijgt u op aanvraag: contacteer KN Cleaning voor een offerte. Polijsten vermindert krasjes, frist de lak op en geeft een spiegeleffect — ideaal vóór een verkoop." },
     { q: "Hoe reserveer ik een autoreiniging in Brussel?", a: "Via het formulier op de site of rechtstreeks via WhatsApp op 0477 74 18 16. U ontvangt snel een bevestiging met een precieze offerte." },
   ],
 
   form: {
     vehicleTypes: ["Stadswagen", "Berline", "SUV", "Bestelwagen", "Luxewagen", "Andere"],
-    serviceTypes: ["Exterieurreiniging", "Interieurreiniging", "Carrosserie polijsten", "Interieur Pakket", "Volledig Pakket", "Premium Detail Pakket", "Dienst voor bedrijven", "Andere aanvraag"],
+    serviceTypes: ["Exterieurreiniging", "Interieurreiniging", "Carrosserie polijsten", "Interieur Pakket", "Volledig Pakket", "Dienst voor bedrijven", "Andere aanvraag"],
     conditions: ["Normaal", "Vuil", "Zeer vuil", "Dierenharen", "Geuren", "Zand / modder / bouwresten"],
     extras: ["Shampoo zetels", "Shampoo matten", "Lederreiniging"],
   },
@@ -283,7 +255,7 @@ window.KN_NL = {
       lead: "Duidelijke formules voor elke behoefte. Kies uw pakket en reserveer in enkele seconden — een precieze offerte wordt bevestigd vóór de interventie.",
       flagFeatured: "Het meest volledige", flagGold: "Golden editie",
     },
-    polish: { quoteLabel: "Carrosserie polijsten", cta1: "Offerte polijsten aanvragen", cta2: "Reserveren via WhatsApp", hint: "Sleep om voor / na te vergelijken", before: "Voor", after: "Na", noteQuote: "Offerteaanvraag: carrosserie polijsten." },
+    polish: { quoteLabel: "Carrosserie polijsten", cta1: "Offerte aanvragen", cta2: "Reserveren via WhatsApp", hint: "Sleep om voor / na te vergelijken", before: "Voor", after: "Na", noteQuote: "Offerteaanvraag: carrosserie polijsten." },
     business: { eyebrow: "Professionals & vloten", statFlex: "Flexibel", statFlexLabel: "Regelmatige reiniging op aanvraag", statQuote: "Op offerte", statQuoteLabel: "Tarief aangepast aan volume" },
     why: { eyebrow: "Onze engagementen", title: "Waarom kiezen voor KN Cleaning?" },
     gallery: { eyebrow: "Onze realisaties", title: "Onze realisaties", cta: "Vraag om onze realisaties te zien", ctaResult: "Vraag een resultaat zoals dit", noteResult: "Ik wil een resultaat zoals jullie realisaties." },
@@ -292,7 +264,7 @@ window.KN_NL = {
     reviews: { eyebrow: "Klantenreviews", title: "Zij vertrouwen ons", lead: "Tevreden klanten, een proper en professioneel resultaat bij elke beurt." },
     faq: { eyebrow: "Veelgestelde vragen", title: "Alles wat u moet weten" },
     booking: {
-      onlineTitle: "Kies online uw tijdstip", onlineText: "Bekijk de vrije uren en boek in één minuut.", onlineCta: "Vrije tijden bekijken",
+      onlineTitle: "Kies online uw tijdstip", onlineText: "Bekijk de vrije uren en stuur uw aanvraag. Daarna bevestigen wij.", onlineCta: "Vrije tijden bekijken",
       eyebrow: "Reservatie", title: "Reserveer uw reiniging",
       lead: "Vul het formulier in: stuur uw aanvraag rechtstreeks via WhatsApp of per e-mail. Snel en vrijblijvend.",
       points: [
